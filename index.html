@@ -230,43 +230,21 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Giữa kỳ (%)</label>
-                                <div class="relative">
-                                    <input type="number" id="t2-gk-pct" min="0" max="99" value="40" oninput="syncPercent('t2', 'gk')"
-                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
-                                    <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Cuối kỳ (%)</label>
-                                <div class="relative">
-                                    <input type="number" id="t2-ck-pct" min="1" max="100" value="60" oninput="syncPercent('t2', 'ck')"
-                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
-                                    <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xs font-medium text-slate-500">Nhanh:</span>
-                            <button type="button" onclick="setPresetPercent('t2', 40, 60)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">40% / 60%</button>
-                            <button type="button" onclick="setPresetPercent('t2', 30, 70)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">30% / 70%</button>
-                            <button type="button" onclick="setPresetPercent('t2', 50, 50)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">50% / 50%</button>
-                        </div>
-
                         <div>
-                            <label class="text-sm font-semibold text-slate-700 block mb-1.5">Điểm chữ mục tiêu mong muốn</label>
-                            <select id="t2-target" onchange="calcTab2()" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-900">
-                                <option value="A+">A+ (Từ 9.5 - Hệ 4: 4.0)</option>
-                                <option value="A" selected>A (Từ 8.5 - Hệ 4: 3.8)</option>
-                                <option value="B+">B+ (Từ 8.0 - Hệ 4: 3.5)</option>
-                                <option value="B">B (Từ 7.0 - Hệ 4: 3.0)</option>
-                                <option value="C+">C+ (Từ 6.5 - Hệ 4: 2.5)</option>
-                                <option value="C">C (Từ 5.5 - Hệ 4: 2.0)</option>
-                                <option value="D+">D+ (Từ 5.0 - Hệ 4: 1.5)</option>
-                                <option value="D">D (Từ 4.0 - Hệ 4: 1.0 - Qua môn)</option>
-                            </select>
+                            <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Giữa kỳ (%)</label>
+                            <div class="relative">
+                                <input type="number" id="t2-gk-pct" min="0" max="99" value="40" oninput="syncPercent('t2', 'gk')" onblur="finalizePercent('t2', 'gk')"
+                                    class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
+                                <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Cuối kỳ (%)</label>
+                            <div class="relative">
+                                <input type="number" id="t2-ck-pct" min="1" max="100" value="60" oninput="syncPercent('t2', 'ck')" onblur="finalizePercent('t2', 'ck')"
+                                    class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
+                                <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
+                            </div>
                         </div>
                     </div>
 
@@ -781,11 +759,52 @@
         function syncPercent(prefix, changedField) {
             const gkInput = document.getElementById(`${prefix}-gk-pct`);
             const ckInput = document.getElementById(`${prefix}-ck-pct`);
-            let val = parseFloat(changedField === 'gk' ? gkInput.value : ckInput.value);
+            const rawStr = (changedField === 'gk' ? gkInput.value : ckInput.value).trim();
 
-            if (isNaN(val)) val = 0;
-            if (val < 0) val = 0;
-            if (val > 100) val = 100;
+            if (rawStr === '') {
+                if (prefix === 't1') calcTab1();
+                if (prefix === 't2') calcTab2();
+                return;
+            }
+
+            let val = parseFloat(rawStr);
+            if (isNaN(val)) return;
+
+            if (val > 100) {
+                val = 100;
+                if (changedField === 'gk') gkInput.value = 100;
+                else ckInput.value = 100;
+            } else if (val < 0) {
+                val = 0;
+                if (changedField === 'gk') gkInput.value = 0;
+                else ckInput.value = 0;
+            }
+
+            if (changedField === 'gk') {
+                ckInput.value = roundTo2Decimals(100 - val);
+            } else {
+                gkInput.value = roundTo2Decimals(100 - val);
+            }
+
+            if (prefix === 't1') calcTab1();
+            if (prefix === 't2') calcTab2();
+        }
+
+        function finalizePercent(prefix, changedField) {
+            const gkInput = document.getElementById(`${prefix}-gk-pct`);
+            const ckInput = document.getElementById(`${prefix}-ck-pct`);
+            const rawStr = (changedField === 'gk' ? gkInput.value : ckInput.value).trim();
+
+            let val = parseFloat(rawStr);
+            if (rawStr === '' || isNaN(val)) {
+                val = changedField === 'gk' ? 40 : 60;
+            }
+
+            if (prefix === 't2') {
+                val = Math.min(99, Math.max(1, val));
+            } else {
+                val = Math.min(100, Math.max(0, val));
+            }
 
             if (changedField === 'gk') {
                 gkInput.value = val;
@@ -1029,21 +1048,83 @@
                 item.ck = value;
                 updateInlineScoreBadge(listKey, item);
             } else if (field === 'gkPct') {
-                let pct = Math.min(100, Math.max(0, parseFloat(value) || 0));
-                item.gkPct = pct;
-                item.ckPct = roundTo2Decimals(100 - pct);
-                const ckEl = document.getElementById(`sub-ckpct-${listKey}-${id}`);
-                if (ckEl) ckEl.value = item.ckPct;
+                const rawStr = String(value).trim();
+                if (rawStr === '') {
+                    item.gkPct = '';
+                } else {
+                    let pct = parseFloat(rawStr);
+                    if (!isNaN(pct)) {
+                        if (pct > 100) {
+                            pct = 100;
+                            const gkEl = document.getElementById(`sub-gkpct-${listKey}-${id}`);
+                            if (gkEl) gkEl.value = 100;
+                        } else if (pct < 0) {
+                            pct = 0;
+                            const gkEl = document.getElementById(`sub-gkpct-${listKey}-${id}`);
+                            if (gkEl) gkEl.value = 0;
+                        }
+                        item.gkPct = pct;
+                        item.ckPct = roundTo2Decimals(100 - pct);
+                        const ckEl = document.getElementById(`sub-ckpct-${listKey}-${id}`);
+                        if (ckEl) ckEl.value = item.ckPct;
+                    }
+                }
                 updateInlineScoreBadge(listKey, item);
             } else if (field === 'ckPct') {
-                let pct = Math.min(100, Math.max(0, parseFloat(value) || 0));
-                item.ckPct = pct;
-                item.gkPct = roundTo2Decimals(100 - pct);
-                const gkEl = document.getElementById(`sub-gkpct-${listKey}-${id}`);
-                if (gkEl) gkEl.value = item.gkPct;
+                const rawStr = String(value).trim();
+                if (rawStr === '') {
+                    item.ckPct = '';
+                } else {
+                    let pct = parseFloat(rawStr);
+                    if (!isNaN(pct)) {
+                        if (pct > 100) {
+                            pct = 100;
+                            const ckEl = document.getElementById(`sub-ckpct-${listKey}-${id}`);
+                            if (ckEl) ckEl.value = 100;
+                        } else if (pct < 0) {
+                            pct = 0;
+                            const ckEl = document.getElementById(`sub-ckpct-${listKey}-${id}`);
+                            if (ckEl) ckEl.value = 0;
+                        }
+                        item.ckPct = pct;
+                        item.gkPct = roundTo2Decimals(100 - pct);
+                        const gkEl = document.getElementById(`sub-gkpct-${listKey}-${id}`);
+                        if (gkEl) gkEl.value = item.gkPct;
+                    }
+                }
                 updateInlineScoreBadge(listKey, item);
             }
 
+            if (listKey === 't3') calcTab3();
+            if (listKey === 't4a') calcTab4();
+        }
+
+        function finalizeSubjectPercent(listKey, id, field) {
+            const item = state[listKey].find(x => x.id === id);
+            if (!item) return;
+
+            const gkEl = document.getElementById(`sub-gkpct-${listKey}-${id}`);
+            const ckEl = document.getElementById(`sub-ckpct-${listKey}-${id}`);
+            const rawStr = String(field === 'gkPct' ? item.gkPct : item.ckPct).trim();
+
+            let val = parseFloat(rawStr);
+            if (rawStr === '' || isNaN(val)) {
+                val = field === 'gkPct' ? 40 : 60;
+            }
+            val = Math.min(100, Math.max(0, val));
+
+            if (field === 'gkPct') {
+                item.gkPct = val;
+                item.ckPct = roundTo2Decimals(100 - val);
+            } else {
+                item.ckPct = val;
+                item.gkPct = roundTo2Decimals(100 - val);
+            }
+
+            if (gkEl) gkEl.value = item.gkPct;
+            if (ckEl) ckEl.value = item.ckPct;
+
+            updateInlineScoreBadge(listKey, item);
             if (listKey === 't3') calcTab3();
             if (listKey === 't4a') calcTab4();
         }
@@ -1067,7 +1148,9 @@
                 }
                 const gk = Math.min(10, Math.max(0, parseFloat(item.gk)));
                 const ck = Math.min(10, Math.max(0, parseFloat(item.ck)));
-                const raw = (gk * item.gkPct + ck * item.ckPct) / 100;
+                const gkPct = item.gkPct === '' ? 40 : (parseFloat(item.gkPct) || 0);
+                const ckPct = item.ckPct === '' ? 60 : (parseFloat(item.ckPct) || 0);
+                const raw = (gk * gkPct + ck * ckPct) / 100;
                 const grade = score10ToGrade(raw);
                 return {
                     valid: true,
@@ -1187,6 +1270,14 @@
                                         <label class="text-[11px] text-slate-500 block">% GK</label>
                                         <input type="number" min="0" max="100" value="${item.gkPct}" id="sub-gkpct-${listKey}-${item.id}"
                                             oninput="updateSubjectField('${listKey}', ${item.id}, 'gkPct', this.value)"
+                                            onblur="finalizeSubjectPercent('${listKey}', ${item.id}, 'gkPct')"
+                                            class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">
+                                    </div>
+                                    <div>
+                                        <label class="text-[11px] text-slate-500 block">% CK</label>
+                                        <input type="number" min="0" max="100" value="${item.ckPct}" id="sub-ckpct-${listKey}-${item.id}"
+                                            oninput="updateSubjectField('${listKey}', ${item.id}, 'ckPct', this.value)"
+                                            onblur="finalizeSubjectPercent('${listKey}', ${item.id}, 'ckPct')"
                                             class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">
                                     </div>
                                     <div>
@@ -1463,19 +1554,90 @@
             } else if (field === 'gk') {
                 item.gk = value;
             } else if (field === 'gkPct') {
-                let pct = Math.min(99, Math.max(1, parseFloat(value) || 0));
-                item.gkPct = pct;
-                item.ckPct = roundTo2Decimals(100 - pct);
-                const ckEl = document.getElementById(`t4bf-ckpct-${id}`);
-                if (ckEl) ckEl.value = item.ckPct;
+                const rawStr = String(value).trim();
+                if (rawStr === '') {
+                    item.gkPct = '';
+                } else {
+                    let pct = parseFloat(rawStr);
+                    if (!isNaN(pct)) {
+                        if (pct > 99) {
+                            pct = 99;
+                            const gkEl = document.getElementById(`t4bf-gkpct-${id}`);
+                            if (gkEl) gkEl.value = 99;
+                        } else if (pct < 0) {
+                            pct = 0;
+                            const gkEl = document.getElementById(`t4bf-gkpct-${id}`);
+                            if (gkEl) gkEl.value = 0;
+                        }
+                        item.gkPct = pct;
+                        item.ckPct = roundTo2Decimals(100 - pct);
+                        const ckEl = document.getElementById(`t4bf-ckpct-${id}`);
+                        if (ckEl) ckEl.value = item.ckPct;
+                    }
+                }
             } else if (field === 'ckPct') {
-                let pct = Math.min(99, Math.max(1, parseFloat(value) || 0));
-                item.ckPct = pct;
-                item.gkPct = roundTo2Decimals(100 - pct);
-                const gkEl = document.getElementById(`t4bf-gkpct-${id}`);
-                if (gkEl) gkEl.value = item.gkPct;
+                const rawStr = String(value).trim();
+                if (rawStr === '') {
+                    item.ckPct = '';
+                } else {
+                    let pct = parseFloat(rawStr);
+                    if (!isNaN(pct)) {
+                        if (pct > 99) {
+                            pct = 99;
+                            const ckEl = document.getElementById(`t4bf-ckpct-${id}`);
+                            if (ckEl) ckEl.value = 99;
+                        } else if (pct < 0) {
+                            pct = 0;
+                            const ckEl = document.getElementById(`t4bf-ckpct-${id}`);
+                            if (ckEl) ckEl.value = 0;
+                        }
+                        item.ckPct = pct;
+                        item.gkPct = roundTo2Decimals(100 - pct);
+                        const gkEl = document.getElementById(`t4bf-gkpct-${id}`);
+                        if (gkEl) gkEl.value = item.gkPct;
+                    }
+                }
             }
 
+            calcTab4();
+        }
+
+        function finalizeFinalTargetPercent(id, field) {
+            const item = state.t4bFinal.find(x => x.id === id);
+            if (!item) return;
+
+            const gkEl = document.getElementById(`t4bf-gkpct-${id}`);
+            const ckEl = document.getElementById(`t4bf-ckpct-${id}`);
+            const rawStr = String(field === 'gkPct' ? item.gkPct : item.ckPct).trim();
+
+            let val = parseFloat(rawStr);
+            if (rawStr === '' || isNaN(val)) {
+                val = field === 'gkPct' ? 40 : 60;
+            }
+            val = Math.min(99, Math.max(1, val));
+
+            if (field === 'gkPct') {
+                item.gkPct = val;
+                item.ckPct = roundTo2Decimals(100 - val);
+            } else {
+                item.ckPct = val;
+                item.gkPct = roundTo2Decimals(100 - val);
+            }
+
+            if (gkEl) gkEl.value = item.gkPct;
+            if (ckEl) ckEl.value = item.ckPct;
+            calcTab4();
+        }
+
+        function setFinalTargetPresetPercent(id, gkPct, ckPct) {
+            const item = state.t4bFinal.find(x => x.id === id);
+            if (!item) return;
+            item.gkPct = gkPct;
+            item.ckPct = ckPct;
+            const gkEl = document.getElementById(`t4bf-gkpct-${id}`);
+            const ckEl = document.getElementById(`t4bf-ckpct-${id}`);
+            if (gkEl) gkEl.value = gkPct;
+            if (ckEl) ckEl.value = ckPct;
             calcTab4();
         }
 
@@ -1518,16 +1680,24 @@
                         </div>
                         <div>
                             <label class="text-[11px] font-semibold text-slate-500 block mb-0.5">% Giữa kỳ</label>
-                            <input type="number" min="1" max="99" value="${item.gkPct}" id="t4bf-gkpct-${item.id}"
+                            <input type="number" min="1" max="99" value="${item.gkPct}" id="t4bf-gkpct-${item.id}" placeholder="40"
                                 oninput="updateFinalTargetSubjectField(${item.id}, 'gkPct', this.value)"
+                                onblur="finalizeFinalTargetPercent(${item.id}, 'gkPct')"
                                 class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none">
                         </div>
                         <div>
                             <label class="text-[11px] font-semibold text-slate-500 block mb-0.5">% Cuối kỳ</label>
-                            <input type="number" min="1" max="99" value="${item.ckPct}" id="t4bf-ckpct-${item.id}"
+                            <input type="number" min="1" max="99" value="${item.ckPct}" id="t4bf-ckpct-${item.id}" placeholder="60"
                                 oninput="updateFinalTargetSubjectField(${item.id}, 'ckPct', this.value)"
+                                onblur="finalizeFinalTargetPercent(${item.id}, 'ckPct')"
                                 class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none">
                         </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 pl-8">
+                        <span class="text-[11px] text-slate-400">Tỷ trọng nhanh:</span>
+                        <button type="button" onclick="setFinalTargetPresetPercent(${item.id}, 30, 70)" class="text-[11px] px-2 py-0.5 rounded bg-white hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 border border-slate-200 font-medium transition">30/70</button>
+                        <button type="button" onclick="setFinalTargetPresetPercent(${item.id}, 40, 60)" class="text-[11px] px-2 py-0.5 rounded bg-white hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 border border-slate-200 font-medium transition">40/60</button>
+                        <button type="button" onclick="setFinalTargetPresetPercent(${item.id}, 50, 50)" class="text-[11px] px-2 py-0.5 rounded bg-white hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 border border-slate-200 font-medium transition">50/50</button>
                     </div>
                 </div>
             `).join('');
@@ -1795,12 +1965,14 @@
 
                 const allowedPerSub = state.t4bFinal.map(sub => {
                     const gk = Math.min(10, Math.max(0, parseFloat(sub.gk)));
+                    const gkPct = sub.gkPct === '' ? 40 : (parseFloat(sub.gkPct) || 40);
+                    const ckPct = sub.ckPct === '' ? roundTo2Decimals(100 - gkPct) : (parseFloat(sub.ckPct) || 60);
                     const opts = [];
                     allGradesAsc.forEach(g => {
                         if (g.letter === 'F') {
                             opts.push({ ...g, neededCk: 0 });
                         } else {
-                            const res = calcRequiredFinalScore(gk, sub.gkPct, sub.ckPct, g.letter);
+                            const res = calcRequiredFinalScore(gk, gkPct, ckPct, g.letter);
                             if (res.neededCk <= 10.0 + 1e-9) {
                                 opts.push({
                                     ...g,
