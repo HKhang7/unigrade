@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Thống Đánh Giá Học Tập & Tính Điểm Tín Chỉ</title>
+    <title>UniGrade Pro - Đánh Giá Học Tập & Tính Điểm Tín Chỉ</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -29,21 +28,20 @@
         }
         .tab-active {
             background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
-            color: white;
+            color: #ffffff;
             box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
         }
         .fade-in {
-            animation: fadeIn 0.25s ease-out forwards;
+            animation: fadeIn 0.22s ease-out forwards;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Hide number input spinners for cleaner UI */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
         input[type=number] {
             -moz-appearance: textfield;
@@ -64,7 +62,7 @@
                     <p class="text-xs text-slate-500 hidden sm:block">Công cụ tính điểm & hoạch định học lực tín chỉ chuẩn quy chế</p>
                 </div>
             </div>
-            <button onclick="toggleRuleModal(true)" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium text-sm transition-colors border border-indigo-200">
+            <button type="button" onclick="toggleRuleModal(true)" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium text-sm transition-colors border border-indigo-200">
                 <i class="fa-solid fa-book-open"></i>
                 <span>Quy chế quy đổi</span>
             </button>
@@ -73,28 +71,30 @@
 
     <!-- Main Container -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        
+
         <!-- Navigation Tabs -->
         <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-6 bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
-            <button onclick="switchTab(1)" id="tab-btn-1" class="tab-active flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
-                <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="tab-active flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
+                <span class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold shrink-0">1</span>
                 <span class="truncate">Tính điểm chữ</span>
             </button>
-            <button onclick="switchTab(2)" id="tab-btn-2" class="text-slate-600 hover:bg-slate-100 flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
+            <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="text-slate-600 hover:bg-slate-100 flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
                 <span class="w-6 h-6 rounded-lg bg-slate-200/70 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">2</span>
                 <span class="truncate">Điểm cuối kỳ cần đạt</span>
             </button>
-            <button onclick="switchTab(3)" id="tab-btn-3" class="text-slate-600 hover:bg-slate-100 flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
+            <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="text-slate-600 hover:bg-slate-100 flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
                 <span class="w-6 h-6 rounded-lg bg-slate-200/70 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">3</span>
                 <span class="truncate">Tính học lực (GPA)</span>
             </button>
-            <button onclick="switchTab(4)" id="tab-btn-4" class="text-slate-600 hover:bg-slate-100 flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
+            <button type="button" onclick="switchTab(4)" id="tab-btn-4" class="text-slate-600 hover:bg-slate-100 flex items-center justify-center sm:justify-start gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 text-left">
                 <span class="w-6 h-6 rounded-lg bg-slate-200/70 text-slate-700 flex items-center justify-center text-xs font-bold shrink-0">4</span>
                 <span class="truncate">Mục tiêu học lực</span>
             </button>
         </nav>
 
-        <!-- TAB 1: TÍNH ĐIỂM CHỮ -->
+        <!-- ========================================================== -->
+        <!-- TAB 1: TÍNH ĐIỂM CHỮ                                       -->
+        <!-- ========================================================== -->
         <section id="tab-1" class="fade-in">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Input & Result Card -->
@@ -105,11 +105,11 @@
                         </div>
                         <div>
                             <h2 class="text-lg font-bold text-slate-900">Tính Điểm Tổng Kết & Quy Đổi Điểm Chữ</h2>
-                            <p class="text-xs text-slate-500">Nhập điểm thành phần và tỷ trọng % (tự động cân bằng 100%)</p>
+                            <p class="text-xs text-slate-500">Nhập điểm thành phần và tỷ trọng % (tự động cân bằng tổng 100%)</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                         <!-- Giữa kỳ -->
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
                             <div class="flex justify-between items-center mb-2">
@@ -148,14 +148,14 @@
                     <!-- Quick weight presets -->
                     <div class="flex flex-wrap items-center gap-2 mb-6">
                         <span class="text-xs font-medium text-slate-500">Tỷ trọng phổ biến:</span>
-                        <button onclick="setPresetPercent('t1', 40, 60)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">40% / 60%</button>
-                        <button onclick="setPresetPercent('t1', 30, 70)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">30% / 70%</button>
-                        <button onclick="setPresetPercent('t1', 50, 50)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">50% / 50%</button>
-                        <button onclick="setPresetPercent('t1', 20, 80)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">20% / 80%</button>
+                        <button type="button" onclick="setPresetPercent('t1', 40, 60)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">40% / 60%</button>
+                        <button type="button" onclick="setPresetPercent('t1', 30, 70)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">30% / 70%</button>
+                        <button type="button" onclick="setPresetPercent('t1', 50, 50)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">50% / 50%</button>
+                        <button type="button" onclick="setPresetPercent('t1', 20, 80)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">20% / 80%</button>
                     </div>
 
                     <!-- Result Box -->
-                    <div id="t1-result-box" class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl p-6 text-white shadow-lg">
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-2xl p-6 text-white shadow-lg">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 items-center text-center">
                             <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm">
                                 <p class="text-xs text-indigo-200 mb-1">Điểm hệ 10</p>
@@ -165,28 +165,28 @@
                             <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm">
                                 <p class="text-xs text-indigo-200 mb-1">Điểm Chữ</p>
                                 <p id="t1-res-letter" class="text-2xl sm:text-3xl font-extrabold text-amber-400">--</p>
-                                <p class="text-[11px] text-indigo-300 mt-0.5">Thang chuẩn</p>
+                                <p class="text-[11px] text-indigo-300 mt-0.5">Thang quy chế</p>
                             </div>
                             <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm">
                                 <p class="text-xs text-indigo-200 mb-1">Điểm hệ 4</p>
-                                <p id="t1-res-4" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">--</p>
+                                <p id="t1-res-4" class="text-2xl sm:text-3xl font-extrabold text-sky-300">--</p>
                                 <p class="text-[11px] text-indigo-300 mt-0.5">Tính GPA</p>
                             </div>
-                            <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm">
+                            <div class="p-3 rounded-xl bg-white/10 backdrop-blur-sm flex flex-col items-center justify-center">
                                 <p class="text-xs text-indigo-200 mb-1">Trạng thái</p>
-                                <div id="t1-res-status" class="mt-1 inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-300">Chờ nhập</div>
+                                <span id="t1-res-status" class="mt-1 inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-300">Chờ nhập</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Reference Table Card -->
+                <!-- Reference Scale Card -->
                 <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-                    <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
                         <i class="fa-solid fa-table-list text-indigo-600"></i>
-                        <span>Bảng Quy Đổi Chuẩn Theo Quy Chế</span>
+                        <span>Bảng Quy Đổi Điểm Chuẩn Quy Chế</span>
                     </h3>
-                    <p class="text-xs text-slate-500 mb-4">Điểm tổng kết hệ 10 được làm tròn đến 1 chữ số thập phân trước khi quy đổi sang điểm chữ.</p>
+                    <p class="text-xs text-slate-500 mb-4">Điểm tổng kết hệ 10 được làm tròn đến 1 chữ số thập phân trước khi quy đổi sang điểm chữ và điểm hệ 4.</p>
                     <div class="overflow-hidden rounded-xl border border-slate-200">
                         <table class="w-full text-sm text-left">
                             <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
@@ -196,7 +196,7 @@
                                     <th class="py-2.5 px-3 text-right">Thang điểm 4</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100" id="ref-grade-table">
+                            <tbody id="ref-grade-table" class="divide-y divide-slate-100">
                                 <!-- Populated via JS -->
                             </tbody>
                         </table>
@@ -205,45 +205,54 @@
             </div>
         </section>
 
-        <!-- TAB 2: TÍNH ĐIỂM CUỐI KỲ CẦN ĐẠT -->
+        <!-- ========================================================== -->
+        <!-- TAB 2: TÍNH ĐIỂM CUỐI KỲ CẦN ĐẠT                           -->
+        <!-- ========================================================== -->
         <section id="tab-2" class="hidden fade-in">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Input & Target Result -->
+                <!-- Input Card -->
                 <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
                     <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
                         <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
                             <i class="fa-solid fa-bullseye"></i>
                         </div>
                         <div>
-                            <h2 class="text-lg font-bold text-slate-900">Tính Điểm Thi Cuối Kỳ Tối Thiểu</h2>
-                            <p class="text-xs text-slate-500">Xác định số điểm thi cuối kỳ cần đạt để nhận điểm chữ mong muốn</p>
+                            <h2 class="text-lg font-bold text-slate-900">Tính Điểm Cuối Kỳ Cần Đạt</h2>
+                            <p class="text-xs text-slate-500">Xác định mức điểm thi cuối kỳ tối thiểu để đạt điểm chữ mục tiêu</p>
                         </div>
                     </div>
 
                     <div class="space-y-4 mb-6">
                         <div>
-                            <label class="text-sm font-semibold text-slate-700 block mb-1.5">Điểm Giữa kỳ đã có (0 - 10)</label>
-                            <input type="number" id="t2-gk" step="0.1" min="0" max="10" placeholder="Nhập điểm giữa kỳ, ví dụ: 7.5" oninput="calcTab2()"
-                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-900 text-lg">
+                            <label class="text-sm font-semibold text-slate-700 block mb-1.5">Điểm Giữa kỳ hiện có (0 - 10)</label>
+                            <input type="number" id="t2-gk" step="0.1" min="0" max="10" placeholder="Ví dụ: 7.5" oninput="calcTab2()"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-bold text-slate-900 text-lg">
                         </div>
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Giữa kỳ (%)</label>
                                 <div class="relative">
-                                    <input type="number" id="t2-gk-pct" min="1" max="99" value="40" oninput="syncPercent('t2', 'gk')"
-                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-medium text-slate-800 pr-8">
+                                    <input type="number" id="t2-gk-pct" min="0" max="99" value="40" oninput="syncPercent('t2', 'gk')"
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
                                     <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
                                 </div>
                             </div>
                             <div>
                                 <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Cuối kỳ (%)</label>
                                 <div class="relative">
-                                    <input type="number" id="t2-ck-pct" min="1" max="99" value="60" oninput="syncPercent('t2', 'ck')"
-                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-medium text-slate-800 pr-8">
+                                    <input type="number" id="t2-ck-pct" min="1" max="100" value="60" oninput="syncPercent('t2', 'ck')"
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
                                     <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-medium text-slate-500">Nhanh:</span>
+                            <button type="button" onclick="setPresetPercent('t2', 40, 60)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">40% / 60%</button>
+                            <button type="button" onclick="setPresetPercent('t2', 30, 70)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">30% / 70%</button>
+                            <button type="button" onclick="setPresetPercent('t2', 50, 50)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">50% / 50%</button>
                         </div>
 
                         <div>
@@ -275,7 +284,7 @@
                         <i class="fa-solid fa-layer-group text-amber-500"></i>
                         <span>Bảng Toàn Cảnh Mức Điểm Cuối Kỳ Cần Đạt</span>
                     </h3>
-                    <p class="text-xs text-slate-500 mb-4">Tự động tính toán ngưỡng điểm cuối kỳ cho mọi bậc điểm chữ dựa trên điểm giữa kỳ của bạn (đã tính quy tắc làm tròn 1 chữ số thập phân, ví dụ 8.45 → 8.5).</p>
+                    <p class="text-xs text-slate-500 mb-4">Tự động tính toán ngưỡng điểm cuối kỳ cho mọi bậc điểm chữ dựa trên điểm giữa kỳ của bạn (đã xét làm tròn 1 chữ số thập phân, ví dụ 8.45 → 8.5).</p>
                     
                     <div class="overflow-hidden rounded-xl border border-slate-200">
                         <table class="w-full text-sm text-left">
@@ -298,7 +307,9 @@
             </div>
         </section>
 
-        <!-- TAB 3: TÍNH HỌC LỰC DỰA VÀO ĐIỂM -->
+        <!-- ========================================================== -->
+        <!-- TAB 3: TÍNH HỌC LỰC DỰA VÀO ĐIỂM                           -->
+        <!-- ========================================================== -->
         <section id="tab-3" class="hidden fade-in">
             <!-- Summary Banner -->
             <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg mb-6">
@@ -306,7 +317,7 @@
                     <div>
                         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-indigo-200 text-xs font-semibold mb-2">KẾT QUẢ ĐÁNH GIÁ HỌC LỰC</span>
                         <h2 class="text-xl sm:text-2xl font-bold">Tổng Hợp Điểm Trung Bình & Xếp Loại</h2>
-                        <p class="text-xs sm:text-sm text-indigo-200 mt-1">Hỗ trợ nhập kết hợp môn có điểm chữ và môn có điểm thành phần GK/CK.</p>
+                        <p class="text-xs sm:text-sm text-indigo-200 mt-1">Hỗ trợ nhập xen kẽ môn có điểm chữ (mặc định) và môn có điểm thành phần GK/CK.</p>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 shrink-0">
                         <div class="bg-white/10 backdrop-blur-md rounded-xl p-3.5 text-center border border-white/10">
@@ -342,7 +353,7 @@
                             <option value="5">5 TC</option>
                             <option value="6">6 TC</option>
                         </select>
-                        <button onclick="addSubjectRow('t3')" class="ml-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <button type="button" onclick="addSubjectRow('t3')" class="ml-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-plus"></i>
                             <span>Thêm môn</span>
                         </button>
@@ -350,11 +361,11 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button onclick="loadSampleTab3()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <button type="button" onclick="loadSampleTab3()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                         <span>Nạp dữ liệu mẫu</span>
                     </button>
-                    <button onclick="clearSubjects('t3')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <button type="button" onclick="clearSubjects('t3')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
                         <i class="fa-solid fa-trash-can"></i>
                         <span>Xóa tất cả</span>
                     </button>
@@ -367,7 +378,9 @@
             </div>
         </section>
 
-        <!-- TAB 4: TÍNH ĐIỂM TỐI THIỂU CÒN THIẾU ĐỂ ĐẠT HỌC LỰC MONG MUỐN -->
+        <!-- ========================================================== -->
+        <!-- TAB 4: TÍNH ĐIỂM TỐI THIỂU CÒN THIẾU ĐẠT HỌC LỰC MONG MUỐN -->
+        <!-- ========================================================== -->
         <section id="tab-4" class="hidden fade-in">
             <!-- Top Goal Configuration -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
@@ -377,14 +390,18 @@
                             <i class="fa-solid fa-route text-indigo-600"></i>
                             <span>Hoạch Định Điểm Số Đạt Học Lực Mục Tiêu</span>
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Nhập các môn đã hoàn thành (n môn) và các môn chưa có điểm (m môn) để tìm phương án tối ưu</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Nhập các môn đã có điểm (n môn) và các môn chưa hoàn thành (m môn) để tìm tổ hợp điểm chữ hoặc điểm cuối kỳ tối ưu</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="loadSampleTab4()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <button type="button" onclick="importFromTab3ToTab4()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-import"></i>
+                            <span>Lấy điểm từ Mục 3</span>
+                        </button>
+                        <button type="button" onclick="loadSampleTab4()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                             <span>Nạp dữ liệu mẫu</span>
                         </button>
-                        <button onclick="clearAllTab4()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <button type="button" onclick="clearAllTab4()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
                             <i class="fa-solid fa-trash-can"></i>
                             <span>Làm mới</span>
                         </button>
@@ -396,16 +413,16 @@
                     <div class="sm:col-span-2">
                         <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1.5">1. Chọn Học Lực Mong Muốn</label>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button type="button" onclick="selectTargetRank(3.60, 'Xuất sắc')" id="goal-btn-3.6" class="goal-rank-btn px-3 py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold text-xs sm:text-sm text-center transition">
+                            <button type="button" onclick="selectTargetRank(3.60)" id="goal-btn-3.6" class="goal-rank-btn px-3 py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold text-xs sm:text-sm text-center transition">
                                 Xuất sắc (≥ 3.60)
                             </button>
-                            <button type="button" onclick="selectTargetRank(3.20, 'Giỏi')" id="goal-btn-3.2" class="goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
+                            <button type="button" onclick="selectTargetRank(3.20)" id="goal-btn-3.2" class="goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
                                 Giỏi (≥ 3.20)
                             </button>
-                            <button type="button" onclick="selectTargetRank(2.50, 'Khá')" id="goal-btn-2.5" class="goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
+                            <button type="button" onclick="selectTargetRank(2.50)" id="goal-btn-2.5" class="goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
                                 Khá (≥ 2.50)
                             </button>
-                            <button type="button" onclick="selectTargetRank(2.00, 'Trung bình')" id="goal-btn-2.0" class="goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
+                            <button type="button" onclick="selectTargetRank(2.00)" id="goal-btn-2.0" class="goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
                                 Trung bình (≥ 2.00)
                             </button>
                         </div>
@@ -446,14 +463,14 @@
                                     <option value="4">4 TC</option>
                                     <option value="5">5 TC</option>
                                 </select>
-                                <button onclick="addSubjectRow('t4a')" class="ml-1.5 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1">
+                                <button type="button" onclick="addSubjectRow('t4a')" class="ml-1.5 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1">
                                     <i class="fa-solid fa-plus"></i>
                                     <span>Thêm môn</span>
                                 </button>
                             </div>
                         </div>
 
-                        <div id="t4a-subject-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                        <div id="t4a-subject-list" class="space-y-3 max-h-[580px] overflow-y-auto pr-1">
                             <!-- Dynamic rows -->
                         </div>
                     </div>
@@ -471,17 +488,17 @@
                                 <button type="button" onclick="setTab4Mode('letter')" id="t4-mode-letter-btn" class="p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 text-left transition">
                                     <div class="flex items-center gap-2 font-bold text-sm text-indigo-800">
                                         <i class="fa-solid fa-font"></i>
-                                        <span>1. Tìm Điểm Chữ cần đạt</span>
+                                        <span>1. Tổ hợp Điểm Chữ cần đạt</span>
                                     </div>
-                                    <p class="text-[11px] text-indigo-600 mt-1">Hỗ trợ nhập nhiều môn (m ≥ 1). Gợi ý các tổ hợp điểm chữ tối thiểu.</p>
+                                    <p class="text-[11px] text-indigo-600 mt-1">Nhập nhiều môn (m ≥ 1). Gợi ý các tổ hợp điểm chữ tối thiểu.</p>
                                 </button>
 
                                 <button type="button" onclick="setTab4Mode('final')" id="t4-mode-final-btn" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition">
                                     <div class="flex items-center gap-2 font-bold text-sm text-slate-700">
                                         <i class="fa-solid fa-pen-to-square"></i>
-                                        <span>2. Tìm Điểm Cuối Kỳ cần</span>
+                                        <span>2. Tổ hợp Điểm Cuối Kỳ cần</span>
                                     </div>
-                                    <p class="text-[11px] text-slate-500 mt-1">Chỉ nhập đúng 1 môn (m = 1) đã có điểm GK & tỷ trọng %.</p>
+                                    <p class="text-[11px] text-slate-500 mt-1">Hỗ trợ nhiều môn (m ≥ 1) đã có điểm GK & tỷ trọng %.</p>
                                 </button>
                             </div>
                         </div>
@@ -498,7 +515,7 @@
                                         <option value="4">4 TC</option>
                                         <option value="5">5 TC</option>
                                     </select>
-                                    <button onclick="addTargetSubjectRow()" class="ml-1.5 px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1">
+                                    <button type="button" onclick="addTargetSubjectRow()" class="ml-1.5 px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1">
                                         <i class="fa-solid fa-plus"></i>
                                         <span>Thêm môn mục tiêu</span>
                                     </button>
@@ -509,50 +526,27 @@
                             </div>
                         </div>
 
-                        <!-- Mode 2 Controls (Single subject final exam score) -->
+                        <!-- Mode 2 Controls (Multi-subject final exam score combinations) -->
                         <div id="t4b-final-section" class="hidden">
-                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-3 flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
-                                <p class="text-xs text-amber-800">Quy tắc: Chế độ tính điểm thi cuối kỳ chỉ áp dụng cho <strong>duy nhất 1 môn học (m = 1)</strong>.</p>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-600">Danh sách các môn cần tính điểm CK (<span id="t4b-final-count">0</span> môn):</span>
+                                <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+                                    <select id="t4b-final-default-credit" class="bg-white text-slate-800 text-xs font-bold rounded-lg px-2 py-1 border border-slate-200">
+                                        <option value="1">1 TC</option>
+                                        <option value="2">2 TC</option>
+                                        <option value="3" selected>3 TC</option>
+                                        <option value="4">4 TC</option>
+                                        <option value="5">5 TC</option>
+                                    </select>
+                                    <button type="button" onclick="addFinalTargetSubjectRow()" class="ml-1.5 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span>Thêm môn tính CK</span>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 mb-5">
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <div class="sm:col-span-2">
-                                        <label class="text-xs font-semibold text-slate-600 block mb-1">Tên môn học</label>
-                                        <input type="text" id="t4b-single-name" value="Môn có 3 tín chỉ 1" oninput="onSingleNameInput()"
-                                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-800">
-                                    </div>
-                                    <div>
-                                        <label class="text-xs font-semibold text-slate-600 block mb-1">Số tín chỉ</label>
-                                        <select id="t4b-single-credit" onchange="onSingleCreditChange()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-slate-800">
-                                            <option value="1">1 tín chỉ</option>
-                                            <option value="2">2 tín chỉ</option>
-                                            <option value="3" selected>3 tín chỉ</option>
-                                            <option value="4">4 tín chỉ</option>
-                                            <option value="5">5 tín chỉ</option>
-                                            <option value="6">6 tín chỉ</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-3 gap-3">
-                                    <div>
-                                        <label class="text-xs font-semibold text-slate-600 block mb-1">Điểm Giữa kỳ</label>
-                                        <input type="number" id="t4b-single-gk" step="0.1" min="0" max="10" placeholder="Ví dụ: 7.5" oninput="calcTab4()"
-                                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-slate-900">
-                                    </div>
-                                    <div>
-                                        <label class="text-xs font-semibold text-slate-600 block mb-1">% Giữa kỳ</label>
-                                        <input type="number" id="t4b-single-gk-pct" min="1" max="99" value="40" oninput="syncSinglePercent('gk')"
-                                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-800">
-                                    </div>
-                                    <div>
-                                        <label class="text-xs font-semibold text-slate-600 block mb-1">% Cuối kỳ</label>
-                                        <input type="number" id="t4b-single-ck-pct" min="1" max="99" value="60" oninput="syncSinglePercent('ck')"
-                                            class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-800">
-                                    </div>
-                                </div>
+                            <div id="t4b-final-list" class="space-y-2.5 mb-5">
+                                <!-- Dynamic final target rows -->
                             </div>
                         </div>
 
@@ -585,7 +579,7 @@
                     </div>
                     <h3 class="font-bold text-lg text-slate-900">Quy Chế Đánh Giá & Quy Đổi Điểm</h3>
                 </div>
-                <button onclick="toggleRuleModal(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center">
+                <button type="button" onclick="toggleRuleModal(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -695,17 +689,14 @@
             'P':  { gpa4: null, min10: 5.0, pass: true, countGpa: false }
         };
 
-        // Round to 1 decimal place accurately (avoiding floating point issues like 8.45 -> 8.4)
         function roundTo1Decimal(num) {
             return Math.round((num + 1e-9) * 10) / 10;
         }
 
-        // Round to 2 decimal places accurately
         function roundTo2Decimals(num) {
             return Math.round((num + 1e-9) * 100) / 100;
         }
 
-        // Convert rounded 10-scale score to Grade object
         function score10ToGrade(score10) {
             const rounded = roundTo1Decimal(score10);
             for (const g of GRADE_SCALE) {
@@ -716,7 +707,6 @@
             return { ...GRADE_SCALE[GRADE_SCALE.length - 1], rounded10: rounded };
         }
 
-        // Get Academic Rank from GPA (4.0 scale)
         function getAcademicRank(gpa4) {
             const r = roundTo2Decimals(gpa4);
             if (r >= 3.60) return { label: 'Xuất sắc', badge: 'bg-emerald-500 text-white', text: 'text-emerald-600' };
@@ -734,32 +724,38 @@
             for (let i = 1; i <= 4; i++) {
                 const sec = document.getElementById(`tab-${i}`);
                 const btn = document.getElementById(`tab-btn-${i}`);
+                if (!sec || !btn) continue;
                 const badge = btn.querySelector('span:first-child');
                 if (i === tabIndex) {
                     sec.classList.remove('hidden');
                     btn.classList.add('tab-active');
                     btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-                    badge.classList.add('bg-white/20', 'text-white');
-                    badge.classList.remove('bg-slate-200/70', 'text-slate-700');
+                    if (badge) {
+                        badge.classList.add('bg-white/20', 'text-white');
+                        badge.classList.remove('bg-slate-200/70', 'text-slate-700');
+                    }
                 } else {
                     sec.classList.add('hidden');
                     btn.classList.remove('tab-active');
                     btn.classList.add('text-slate-600', 'hover:bg-slate-100');
-                    badge.classList.remove('bg-white/20', 'text-white');
-                    badge.classList.add('bg-slate-200/70', 'text-slate-700');
+                    if (badge) {
+                        badge.classList.remove('bg-white/20', 'text-white');
+                        badge.classList.add('bg-slate-200/70', 'text-slate-700');
+                    }
                 }
             }
         }
 
         function toggleRuleModal(show) {
             const modal = document.getElementById('rule-modal');
+            if (!modal) return;
             if (show) modal.classList.remove('hidden');
             else modal.classList.add('hidden');
         }
 
-        // Populate Reference Table in Tab 1
         function initReferenceTable() {
             const tbody = document.getElementById('ref-grade-table');
+            if (!tbody) return;
             tbody.innerHTML = GRADE_SCALE.map(g => `
                 <tr class="hover:bg-slate-50 transition-colors">
                     <td class="py-2 px-3">
@@ -855,19 +851,16 @@
         // ==========================================
         // 4. TAB 2 LOGIC: TÍNH ĐIỂM CUỐI KỲ CẦN ĐẠT
         // ==========================================
-        // Minimum raw score needed so that roundTo1Decimal(raw) >= min10
-        // E.g. for min10 = 8.5, raw >= 8.45 rounds to 8.5. For min10 = 0, raw = 0.
         function getRawThresholdForMin10(min10) {
             if (min10 <= 0) return 0;
             return roundTo2Decimals(min10 - 0.05);
         }
 
         function calcRequiredFinalScore(gk, gkPct, ckPct, targetLetter) {
-            if (ckPct <= 0) return { possible: false, reason: 'Tỷ trọng cuối kỳ phải > 0%' };
+            if (ckPct <= 0) return { requiredRawTotal: 0, neededCk: 999 };
             const targetInfo = LETTER_MAP[targetLetter];
             const requiredRawTotal = getRawThresholdForMin10(targetInfo.min10);
             const neededCk = (requiredRawTotal * 100 - gk * gkPct) / ckPct;
-            // Round up slightly to 2 decimals so student doesn't fall short due to rounding
             const neededCkClean = Math.ceil((neededCk - 1e-9) * 100) / 100;
             return {
                 requiredRawTotal,
@@ -915,7 +908,6 @@
                 cardEl.className = 'rounded-2xl p-6 bg-indigo-50 border border-indigo-200 text-center';
             }
 
-            // Render comparison table for all pass grades (A+ down to D)
             const passGrades = GRADE_SCALE.filter(g => g.pass);
             tbody.innerHTML = passGrades.map(g => {
                 const r = calcRequiredFinalScore(gk, gkPct, ckPct, g.letter);
@@ -950,23 +942,23 @@
         // ==========================================
         // 5. DYNAMIC SUBJECT LIST MANAGEMENT (TAB 3 & TAB 4)
         // ==========================================
-        // State arrays
         let state = {
-            t3: [],   // Tab 3 subjects
-            t4a: [],  // Tab 4 Part A (completed subjects)
-            t4b: []   // Tab 4 Part B (target subjects in letter mode)
+            t3: [],       // Tab 3 subjects
+            t4a: [],      // Tab 4 Part A (completed subjects)
+            t4b: [],      // Tab 4 Part B (target subjects in letter mode)
+            t4bFinal: []  // Tab 4 Part B (target subjects in final score mode)
         };
 
         let nextIdCounter = 1;
 
-        // Re-index default names per credit count: "Môn có <X> tín chỉ <stt>"
+        // Auto-naming rule: "Môn có <credits> tín chỉ <index>" where index counts per credit group
         function reindexDefaultNames(listKey) {
             const list = state[listKey];
             const creditCounters = {};
             list.forEach(item => {
+                const c = item.credits;
+                creditCounters[c] = (creditCounters[c] || 0) + 1;
                 if (!item.customName) {
-                    const c = item.credits;
-                    creditCounters[c] = (creditCounters[c] || 0) + 1;
                     item.name = `Môn có ${c} tín chỉ ${creditCounters[c]}`;
                 }
             });
@@ -974,14 +966,14 @@
 
         function addSubjectRow(listKey, preset = null) {
             const defaultCreditSelect = document.getElementById(`${listKey}-default-credit`);
-            const credits = preset ? preset.credits : parseInt(defaultCreditSelect.value) || 3;
+            const credits = preset ? preset.credits : (defaultCreditSelect ? parseInt(defaultCreditSelect.value) || 3 : 3);
 
             const newItem = {
                 id: nextIdCounter++,
                 credits: credits,
                 name: preset && preset.name ? preset.name : '',
                 customName: Boolean(preset && preset.customName),
-                mode: preset && preset.mode ? preset.mode : 'letter', // 'letter' or 'score'
+                mode: preset && preset.mode ? preset.mode : 'letter',
                 letter: preset && preset.letter ? preset.letter : 'A',
                 gk: preset && preset.gk !== undefined ? preset.gk : '',
                 ck: preset && preset.ck !== undefined ? preset.ck : '',
@@ -1004,20 +996,12 @@
             if (listKey === 't4a') calcTab4();
         }
 
-        function clearSubjects(listKey) {
-            state[listKey] = [];
-            renderSubjectList(listKey);
-            if (listKey === 't3') calcTab3();
-            if (listKey === 't4a') calcTab4();
-        }
-
         function updateSubjectField(listKey, id, field, value) {
             const item = state[listKey].find(x => x.id === id);
             if (!item) return;
 
             if (field === 'name') {
                 item.name = value;
-                // Check if user cleared name completely -> revert to auto naming
                 if (value.trim() === '') {
                     item.customName = false;
                     reindexDefaultNames(listKey);
@@ -1037,233 +1021,231 @@
                 renderSubjectList(listKey);
             } else if (field === 'letter') {
                 item.letter = value;
+                renderSubjectList(listKey);
             } else if (field === 'gk') {
                 item.gk = value;
+                updateInlineScoreBadge(listKey, item);
             } else if (field === 'ck') {
                 item.ck = value;
+                updateInlineScoreBadge(listKey, item);
             } else if (field === 'gkPct') {
                 let pct = Math.min(100, Math.max(0, parseFloat(value) || 0));
                 item.gkPct = pct;
                 item.ckPct = roundTo2Decimals(100 - pct);
-                const ckEl = document.getElementById(`sub-ckpct-${id}`);
+                const ckEl = document.getElementById(`sub-ckpct-${listKey}-${id}`);
                 if (ckEl) ckEl.value = item.ckPct;
+                updateInlineScoreBadge(listKey, item);
             } else if (field === 'ckPct') {
                 let pct = Math.min(100, Math.max(0, parseFloat(value) || 0));
                 item.ckPct = pct;
                 item.gkPct = roundTo2Decimals(100 - pct);
-                const gkEl = document.getElementById(`sub-gkpct-${id}`);
+                const gkEl = document.getElementById(`sub-gkpct-${listKey}-${id}`);
                 if (gkEl) gkEl.value = item.gkPct;
-            }
-
-            // Update inline preview badge for score mode
-            if (item.mode === 'score') {
-                updateInlineScorePreview(item);
+                updateInlineScoreBadge(listKey, item);
             }
 
             if (listKey === 't3') calcTab3();
             if (listKey === 't4a') calcTab4();
         }
 
-        function getSubjectEvaluatedGrade(item) {
+        function getSubjectEffectiveGrade(item) {
             if (item.mode === 'letter') {
                 const info = LETTER_MAP[item.letter];
+                const gStyle = GRADE_SCALE.find(g => g.letter === item.letter);
                 return {
                     valid: true,
                     letter: item.letter,
                     gpa4: info.gpa4,
-                    score10: info.min10,
-                    pass: info.pass,
-                    countGpa: info.countGpa
+                    min10: info.min10,
+                    countGpa: info.countGpa,
+                    badgeClass: gStyle ? gStyle.color : 'text-teal-700 bg-teal-50 border-teal-200',
+                    display10: null
                 };
             } else {
                 if (item.gk === '' || item.ck === '') {
-                    return { valid: false };
+                    return { valid: false, letter: '--', gpa4: null, countGpa: false, badgeClass: 'text-slate-400 bg-slate-100 border-slate-200', display10: '--' };
                 }
                 const gk = Math.min(10, Math.max(0, parseFloat(item.gk)));
                 const ck = Math.min(10, Math.max(0, parseFloat(item.ck)));
                 const raw = (gk * item.gkPct + ck * item.ckPct) / 100;
-                const g = score10ToGrade(raw);
+                const grade = score10ToGrade(raw);
                 return {
                     valid: true,
-                    letter: g.letter,
-                    gpa4: g.gpa4,
-                    score10: g.rounded10,
-                    pass: g.pass,
-                    countGpa: true
+                    letter: grade.letter,
+                    gpa4: grade.gpa4,
+                    min10: grade.rounded10,
+                    countGpa: true,
+                    badgeClass: grade.color,
+                    display10: grade.rounded10.toFixed(1)
                 };
             }
         }
 
-        function updateInlineScorePreview(item) {
-            const previewEl = document.getElementById(`sub-preview-${item.id}`);
-            if (!previewEl) return;
-            const ev = getSubjectEvaluatedGrade(item);
-            if (!ev.valid) {
-                previewEl.innerHTML = `<span class="text-xs text-slate-400">Chờ điểm</span>`;
+        function updateInlineScoreBadge(listKey, item) {
+            const badgeEl = document.getElementById(`sub-res-${listKey}-${item.id}`);
+            if (!badgeEl) return;
+            const eff = getSubjectEffectiveGrade(item);
+            if (!eff.valid) {
+                badgeEl.innerHTML = `<span class="text-xs text-slate-400">Chưa đủ điểm</span>`;
             } else {
-                const gObj = GRADE_SCALE.find(x => x.letter === ev.letter);
-                previewEl.innerHTML = `
-                    <span class="text-xs font-bold text-slate-700">${ev.score10.toFixed(1)}</span>
-                    <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${gObj ? gObj.color : ''}">${ev.letter} (${ev.gpa4.toFixed(1)})</span>
+                badgeEl.innerHTML = `
+                    <span class="text-xs font-semibold text-slate-600 mr-1">${eff.display10}</span>
+                    <span class="px-2 py-0.5 rounded font-bold text-xs border ${eff.badgeClass}">${eff.letter}</span>
                 `;
             }
         }
 
         function renderSubjectList(listKey) {
             const container = document.getElementById(`${listKey}-subject-list`);
+            if (!container) return;
             const list = state[listKey];
 
             if (list.length === 0) {
                 container.innerHTML = `
-                    <div class="bg-white rounded-2xl border-2 border-dashed border-slate-200 p-8 text-center">
+                    <div class="bg-slate-50 rounded-2xl border border-dashed border-slate-300 p-8 text-center">
                         <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                             <i class="fa-solid fa-folder-open text-lg"></i>
                         </div>
                         <p class="text-sm font-semibold text-slate-600">Chưa có môn học nào trong danh sách</p>
-                        <p class="text-xs text-slate-400 mt-1">Nhấn nút <strong>"Thêm môn"</strong> hoặc <strong>"Nạp dữ liệu mẫu"</strong> để bắt đầu</p>
+                        <p class="text-xs text-slate-400 mt-1">Chọn số tín chỉ và nhấn <strong>"Thêm môn"</strong> để bắt đầu</p>
                     </div>
                 `;
                 return;
             }
 
             container.innerHTML = list.map((item, idx) => {
-                const ev = getSubjectEvaluatedGrade(item);
-                const gObj = ev.valid && ev.letter !== 'P' ? GRADE_SCALE.find(x => x.letter === ev.letter) : null;
+                const eff = getSubjectEffectiveGrade(item);
+                const letterOptions = ['A+', 'A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F', 'P']
+                    .map(l => `<option value="${l}" ${item.letter === l ? 'selected' : ''}>${l === 'P' ? 'P (Đạt - K.tính GPA)' : `${l} (${LETTER_MAP[l].gpa4.toFixed(1)})`}</option>`)
+                    .join('');
 
                 return `
-                <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm hover:border-indigo-300 transition-all">
-                    <div class="flex flex-col lg:flex-row lg:items-center gap-3">
-                        
-                        <!-- Index, Name & Credits -->
-                        <div class="flex items-center gap-2.5 flex-grow">
-                            <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
-                            
-                            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" 
-                                oninput="updateSubjectField('${listKey}', ${item.id}, 'name', this.value)"
-                                placeholder="Tên môn học..."
-                                class="w-full px-3 py-1.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-indigo-500 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none">
-                            
-                            <select onchange="updateSubjectField('${listKey}', ${item.id}, 'credits', this.value)"
-                                class="px-2.5 py-1.5 bg-indigo-50 border border-indigo-200 rounded-lg text-xs font-bold text-indigo-700 shrink-0 focus:outline-none">
-                                ${[1,2,3,4,5,6,7,8,10].map(c => `<option value="${c}" ${item.credits === c ? 'selected' : ''}>${c} TC</option>`).join('')}
-                            </select>
-                        </div>
-
-                        <!-- Mode Switcher & Grade Inputs -->
-                        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                            
-                            <!-- Mode Toggle Pill -->
-                            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
-                                <button type="button" onclick="updateSubjectField('${listKey}', ${item.id}, 'mode', 'letter')"
-                                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition ${item.mode === 'letter' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'}">
-                                    Điểm chữ
-                                </button>
-                                <button type="button" onclick="updateSubjectField('${listKey}', ${item.id}, 'mode', 'score')"
-                                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition ${item.mode === 'score' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'}">
-                                    Điểm số
-                                </button>
+                    <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm hover:border-indigo-300 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <!-- Left: Index, Name, Credits -->
+                            <div class="flex items-center gap-2 flex-grow min-w-0">
+                                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                                <input type="text" value="${item.name.replace(/"/g, '&quot;')}" 
+                                    oninput="updateSubjectField('${listKey}', ${item.id}, 'name', this.value)"
+                                    placeholder="Tên môn học..."
+                                    class="w-full min-w-[140px] px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-indigo-400 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none transition">
+                                
+                                <select onchange="updateSubjectField('${listKey}', ${item.id}, 'credits', this.value)" 
+                                    class="px-2.5 py-1.5 bg-indigo-50 border border-indigo-200 rounded-lg text-xs font-bold text-indigo-700 shrink-0 focus:outline-none">
+                                    ${[1,2,3,4,5,6,7,8].map(c => `<option value="${c}" ${item.credits === c ? 'selected' : ''}>${c} TC</option>`).join('')}
+                                </select>
                             </div>
 
+                            <!-- Right: Mode Toggle & Delete -->
+                            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                                    <button type="button" onclick="updateSubjectField('${listKey}', ${item.id}, 'mode', 'letter')" 
+                                        class="px-2.5 py-1 rounded-md text-xs font-semibold transition ${item.mode === 'letter' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'}">
+                                        Điểm chữ
+                                    </button>
+                                    <button type="button" onclick="updateSubjectField('${listKey}', ${item.id}, 'mode', 'score')" 
+                                        class="px-2.5 py-1 rounded-md text-xs font-semibold transition ${item.mode === 'score' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'}">
+                                        Điểm số
+                                    </button>
+                                </div>
+
+                                <button type="button" onclick="removeSubjectRow('${listKey}', ${item.id})" title="Xóa môn này"
+                                    class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bottom row: Grade input -->
+                        <div class="mt-3 pt-2.5 border-t border-slate-100">
                             ${item.mode === 'letter' ? `
-                                <!-- Letter Grade Select -->
-                                <div class="flex items-center gap-2">
-                                    <select onchange="updateSubjectField('${listKey}', ${item.id}, 'letter', this.value)"
-                                        class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
-                                        ${Object.keys(LETTER_MAP).map(l => {
-                                            const info = LETTER_MAP[l];
-                                            const label = l === 'P' ? 'P (Đạt - Không tính GPA)' : `${l} (${info.gpa4.toFixed(1)})`;
-                                            return `<option value="${l}" ${item.letter === l ? 'selected' : ''}>${label}</option>`;
-                                        }).join('')}
-                                    </select>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-xs text-slate-500">Chọn điểm chữ đạt được:</span>
+                                    <div class="flex items-center gap-2">
+                                        <select onchange="updateSubjectField('${listKey}', ${item.id}, 'letter', this.value)"
+                                            class="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500">
+                                            ${letterOptions}
+                                        </select>
+                                        <span class="px-2.5 py-1 rounded-lg font-extrabold text-xs border ${eff.badgeClass}">${item.letter}</span>
+                                    </div>
                                 </div>
                             ` : `
-                                <!-- Numeric GK / CK / % Inputs -->
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
-                                        <span class="text-[11px] text-slate-400 mr-1">GK:</span>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 items-center">
+                                    <div>
+                                        <label class="text-[11px] text-slate-500 block">Giữa kỳ</label>
                                         <input type="number" step="0.1" min="0" max="10" value="${item.gk}" placeholder="0-10"
                                             oninput="updateSubjectField('${listKey}', ${item.id}, 'gk', this.value)"
-                                            class="w-11 bg-transparent text-xs font-bold text-slate-900 focus:outline-none text-center">
+                                            class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
                                     </div>
-                                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
-                                        <span class="text-[11px] text-slate-400 mr-1">CK:</span>
+                                    <div>
+                                        <label class="text-[11px] text-slate-500 block">Cuối kỳ</label>
                                         <input type="number" step="0.1" min="0" max="10" value="${item.ck}" placeholder="0-10"
                                             oninput="updateSubjectField('${listKey}', ${item.id}, 'ck', this.value)"
-                                            class="w-11 bg-transparent text-xs font-bold text-slate-900 focus:outline-none text-center">
+                                            class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-900">
                                     </div>
-                                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1" title="Tỷ trọng % GK / % CK">
-                                        <input type="number" min="0" max="100" value="${item.gkPct}" id="sub-gkpct-${item.id}"
+                                    <div>
+                                        <label class="text-[11px] text-slate-500 block">% GK</label>
+                                        <input type="number" min="0" max="100" value="${item.gkPct}" id="sub-gkpct-${listKey}-${item.id}"
                                             oninput="updateSubjectField('${listKey}', ${item.id}, 'gkPct', this.value)"
-                                            class="w-8 bg-transparent text-[11px] font-semibold text-slate-600 focus:outline-none text-center">
-                                        <span class="text-[10px] text-slate-400">/</span>
-                                        <input type="number" min="0" max="100" value="${item.ckPct}" id="sub-ckpct-${item.id}"
-                                            oninput="updateSubjectField('${listKey}', ${item.id}, 'ckPct', this.value)"
-                                            class="w-8 bg-transparent text-[11px] font-semibold text-slate-600 focus:outline-none text-center">
-                                        <span class="text-[10px] text-slate-400">%</span>
+                                            class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">
                                     </div>
-                                    <div id="sub-preview-${item.id}" class="flex items-center gap-1.5 pl-1">
-                                        ${!ev.valid ? `<span class="text-xs text-slate-400">Chờ điểm</span>` : `
-                                            <span class="text-xs font-bold text-slate-700">${ev.score10.toFixed(1)}</span>
-                                            <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${gObj ? gObj.color : ''}">${ev.letter} (${ev.gpa4.toFixed(1)})</span>
-                                        `}
+                                    <div>
+                                        <label class="text-[11px] text-slate-500 block">% CK</label>
+                                        <input type="number" min="0" max="100" value="${item.ckPct}" id="sub-ckpct-${listKey}-${item.id}"
+                                            oninput="updateSubjectField('${listKey}', ${item.id}, 'ckPct', this.value)"
+                                            class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">
+                                    </div>
+                                    <div id="sub-res-${listKey}-${item.id}" class="col-span-2 sm:col-span-1 text-right pt-2 sm:pt-3">
+                                        ${eff.valid ? `
+                                            <span class="text-xs font-semibold text-slate-600 mr-1">${eff.display10}</span>
+                                            <span class="px-2 py-0.5 rounded font-bold text-xs border ${eff.badgeClass}">${eff.letter}</span>
+                                        ` : `<span class="text-xs text-slate-400">Chưa đủ điểm</span>`}
                                     </div>
                                 </div>
                             `}
-
-                            <!-- Delete Button -->
-                            <button type="button" onclick="removeSubjectRow('${listKey}', ${item.id})" title="Xóa môn này"
-                                class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition shrink-0">
-                                <i class="fa-solid fa-trash-can text-xs"></i>
-                            </button>
                         </div>
                     </div>
-                </div>
                 `;
             }).join('');
         }
 
-        // ==========================================
-        // 6. TAB 3 CALCULATION: TÍNH HỌC LỰC
-        // ==========================================
         function computeListGpaStats(list) {
             let totalGpaCredits = 0;
             let totalWeighted4 = 0;
             let totalWeighted10 = 0;
-            let passedCredits = 0;
+            let count10Credits = 0;
 
             list.forEach(item => {
-                const ev = getSubjectEvaluatedGrade(item);
-                if (!ev.valid) return;
-
-                if (ev.pass) {
-                    passedCredits += item.credits;
-                }
-                if (ev.countGpa) {
+                const eff = getSubjectEffectiveGrade(item);
+                if (eff.valid && eff.countGpa) {
                     totalGpaCredits += item.credits;
-                    totalWeighted4 += item.credits * ev.gpa4;
-                    totalWeighted10 += item.credits * ev.score10;
+                    totalWeighted4 += eff.gpa4 * item.credits;
+                    if (eff.min10 !== null) {
+                        totalWeighted10 += eff.min10 * item.credits;
+                        count10Credits += item.credits;
+                    }
                 }
             });
 
             const gpa4 = totalGpaCredits > 0 ? roundTo2Decimals(totalWeighted4 / totalGpaCredits) : 0;
-            const rawGpa4 = totalGpaCredits > 0 ? (totalWeighted4 / totalGpaCredits) : 0;
-            const gpa10 = totalGpaCredits > 0 ? roundTo2Decimals(totalWeighted10 / totalGpaCredits) : 0;
+            const avg10 = count10Credits > 0 ? roundTo2Decimals(totalWeighted10 / count10Credits) : null;
 
             return {
                 totalGpaCredits,
                 totalWeighted4,
-                passedCredits,
                 gpa4,
-                rawGpa4,
-                gpa10
+                avg10
             };
         }
 
+        // ==========================================
+        // 6. TAB 3 LOGIC: TÍNH HỌC LỰC
+        // ==========================================
         function calcTab3() {
             const stats = computeListGpaStats(state.t3);
             document.getElementById('t3-total-credits').textContent = stats.totalGpaCredits;
             document.getElementById('t3-gpa-4').textContent = stats.gpa4.toFixed(2);
-            document.getElementById('t3-gpa-10').textContent = stats.totalGpaCredits > 0 ? stats.gpa10.toFixed(2) : '--';
+            document.getElementById('t3-gpa-10').textContent = stats.avg10 !== null ? stats.avg10.toFixed(2) : '--';
 
             const badgeEl = document.getElementById('t3-rank-badge');
             if (stats.totalGpaCredits === 0) {
@@ -1280,18 +1262,24 @@
             state.t3 = [];
             addSubjectRow('t3', { credits: 3, mode: 'letter', letter: 'A' });
             addSubjectRow('t3', { credits: 3, mode: 'letter', letter: 'B+' });
+            addSubjectRow('t3', { credits: 4, mode: 'score', gk: 8.5, ck: 9.0, gkPct: 40, ckPct: 60 });
             addSubjectRow('t3', { credits: 2, mode: 'letter', letter: 'A+' });
-            addSubjectRow('t3', { credits: 3, mode: 'score', gk: 8.5, ck: 9.0, gkPct: 40, ckPct: 60 });
-            addSubjectRow('t3', { credits: 4, mode: 'score', gk: 7.0, ck: 8.0, gkPct: 30, ckPct: 70 });
+            addSubjectRow('t3', { credits: 3, mode: 'score', gk: 7.0, ck: 7.5, gkPct: 30, ckPct: 70 });
+        }
+
+        function clearSubjects(listKey) {
+            state[listKey] = [];
+            renderSubjectList(listKey);
+            if (listKey === 't3') calcTab3();
+            if (listKey === 't4a') calcTab4();
         }
 
         // ==========================================
         // 7. TAB 4 LOGIC: HOẠCH ĐỊNH MỤC TIÊU HỌC LỰC
         // ==========================================
         let tab4Mode = 'letter'; // 'letter' or 'final'
-        let singleCustomName = false;
 
-        function selectTargetRank(gpaVal, label) {
+        function selectTargetRank(gpaVal) {
             document.getElementById('t4-target-gpa').value = gpaVal.toFixed(2);
             document.querySelectorAll('.goal-rank-btn').forEach(btn => {
                 btn.className = 'goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition';
@@ -1308,10 +1296,10 @@
             document.querySelectorAll('.goal-rank-btn').forEach(btn => {
                 btn.className = 'goal-rank-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm text-center transition';
             });
-            if (val === 3.6) selectTargetRank(3.6, 'Xuất sắc');
-            else if (val === 3.2) selectTargetRank(3.2, 'Giỏi');
-            else if (val === 2.5) selectTargetRank(2.5, 'Khá');
-            else if (val === 2.0) selectTargetRank(2.0, 'Trung bình');
+            if (val === 3.6) selectTargetRank(3.6);
+            else if (val === 3.2) selectTargetRank(3.2);
+            else if (val === 2.5) selectTargetRank(2.5);
+            else if (val === 2.0) selectTargetRank(2.0);
             else calcTab4();
         }
 
@@ -1351,7 +1339,7 @@
         // Part B (Letter mode) Subject Management
         function addTargetSubjectRow(preset = null) {
             const defaultCreditSelect = document.getElementById('t4b-default-credit');
-            const credits = preset ? preset.credits : parseInt(defaultCreditSelect.value) || 3;
+            const credits = preset ? preset.credits : (defaultCreditSelect ? parseInt(defaultCreditSelect.value) || 3 : 3);
 
             state.t4b.push({
                 id: nextIdCounter++,
@@ -1395,7 +1383,9 @@
 
         function renderTargetSubjectList() {
             const container = document.getElementById('t4b-letter-list');
-            document.getElementById('t4b-count').textContent = state.t4b.length;
+            const countEl = document.getElementById('t4b-count');
+            if (!container) return;
+            if (countEl) countEl.textContent = state.t4b.length;
 
             if (state.t4b.length === 0) {
                 container.innerHTML = `
@@ -1423,67 +1413,136 @@
             `).join('');
         }
 
-        // Single mode helpers
-        function onSingleNameInput() {
-            const val = document.getElementById('t4b-single-name').value;
-            if (val.trim() === '') {
-                singleCustomName = false;
-                const c = document.getElementById('t4b-single-credit').value;
-                document.getElementById('t4b-single-name').value = `Môn có ${c} tín chỉ 1`;
-            } else {
-                singleCustomName = true;
-            }
-        }
+        // Part B (Final Score mode - Multi-subject) Management
+        function addFinalTargetSubjectRow(preset = null) {
+            const defaultCreditSelect = document.getElementById('t4b-final-default-credit');
+            const credits = preset ? preset.credits : (defaultCreditSelect ? parseInt(defaultCreditSelect.value) || 3 : 3);
 
-        function onSingleCreditChange() {
-            if (!singleCustomName) {
-                const c = document.getElementById('t4b-single-credit').value;
-                document.getElementById('t4b-single-name').value = `Môn có ${c} tín chỉ 1`;
-            }
+            state.t4bFinal.push({
+                id: nextIdCounter++,
+                credits: credits,
+                name: preset && preset.name ? preset.name : '',
+                customName: Boolean(preset && preset.customName),
+                gk: preset && preset.gk !== undefined ? preset.gk : '',
+                gkPct: preset && preset.gkPct !== undefined ? preset.gkPct : 40,
+                ckPct: preset && preset.ckPct !== undefined ? preset.ckPct : 60
+            });
+
+            reindexDefaultNames('t4bFinal');
+            renderFinalTargetSubjectList();
             calcTab4();
         }
 
-        function syncSinglePercent(changed) {
-            const gkEl = document.getElementById('t4b-single-gk-pct');
-            const ckEl = document.getElementById('t4b-single-ck-pct');
-            let val = parseFloat(changed === 'gk' ? gkEl.value : ckEl.value);
-            if (isNaN(val)) val = 0;
-            val = Math.min(99, Math.max(1, val));
-
-            if (changed === 'gk') {
-                gkEl.value = val;
-                ckEl.value = roundTo2Decimals(100 - val);
-            } else {
-                ckEl.value = val;
-                gkEl.value = roundTo2Decimals(100 - val);
-            }
+        function removeFinalTargetSubjectRow(id) {
+            state.t4bFinal = state.t4bFinal.filter(item => item.id !== id);
+            reindexDefaultNames('t4bFinal');
+            renderFinalTargetSubjectList();
             calcTab4();
         }
 
-        // Find minimal valid combinations of letter grades for `m` subjects
-        // Note: To reach rounded GPA >= targetGpa, raw GPA must be >= (targetGpa - 0.005)
-        function findGradeCombinations(targetSubjects, currentCredits, currentWeighted4, targetGpa) {
+        function updateFinalTargetSubjectField(id, field, value) {
+            const item = state.t4bFinal.find(x => x.id === id);
+            if (!item) return;
+
+            if (field === 'name') {
+                item.name = value;
+                if (value.trim() === '') {
+                    item.customName = false;
+                    reindexDefaultNames('t4bFinal');
+                    renderFinalTargetSubjectList();
+                } else {
+                    item.customName = true;
+                }
+                return;
+            }
+
+            if (field === 'credits') {
+                item.credits = parseInt(value) || 1;
+                reindexDefaultNames('t4bFinal');
+                renderFinalTargetSubjectList();
+            } else if (field === 'gk') {
+                item.gk = value;
+            } else if (field === 'gkPct') {
+                let pct = Math.min(99, Math.max(1, parseFloat(value) || 0));
+                item.gkPct = pct;
+                item.ckPct = roundTo2Decimals(100 - pct);
+                const ckEl = document.getElementById(`t4bf-ckpct-${id}`);
+                if (ckEl) ckEl.value = item.ckPct;
+            } else if (field === 'ckPct') {
+                let pct = Math.min(99, Math.max(1, parseFloat(value) || 0));
+                item.ckPct = pct;
+                item.gkPct = roundTo2Decimals(100 - pct);
+                const gkEl = document.getElementById(`t4bf-gkpct-${id}`);
+                if (gkEl) gkEl.value = item.gkPct;
+            }
+
+            calcTab4();
+        }
+
+        function renderFinalTargetSubjectList() {
+            const container = document.getElementById('t4b-final-list');
+            const countEl = document.getElementById('t4b-final-count');
+            if (!container) return;
+            if (countEl) countEl.textContent = state.t4bFinal.length;
+
+            if (state.t4bFinal.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-slate-50 rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">
+                        Chưa có môn học nào. Hãy nhấn <strong>"Thêm môn tính CK"</strong> ở trên.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.t4bFinal.map((item, idx) => `
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <input type="text" value="${item.name.replace(/"/g, '&quot;')}"
+                            oninput="updateFinalTargetSubjectField(${item.id}, 'name', this.value)"
+                            class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs sm:text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none">
+                        <select onchange="updateFinalTargetSubjectField(${item.id}, 'credits', this.value)"
+                            class="px-2.5 py-1.5 bg-indigo-50 border border-indigo-200 rounded-lg text-xs font-bold text-indigo-700 shrink-0">
+                            ${[1,2,3,4,5,6,7,8].map(c => `<option value="${c}" ${item.credits === c ? 'selected' : ''}>${c} TC</option>`).join('')}
+                        </select>
+                        <button type="button" onclick="removeFinalTargetSubjectRow(${item.id})" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pl-8">
+                        <div>
+                            <label class="text-[11px] font-semibold text-slate-500 block mb-0.5">Điểm Giữa kỳ</label>
+                            <input type="number" step="0.1" min="0" max="10" value="${item.gk}" placeholder="0 - 10"
+                                oninput="updateFinalTargetSubjectField(${item.id}, 'gk', this.value)"
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-semibold text-slate-500 block mb-0.5">% Giữa kỳ</label>
+                            <input type="number" min="1" max="99" value="${item.gkPct}" id="t4bf-gkpct-${item.id}"
+                                oninput="updateFinalTargetSubjectField(${item.id}, 'gkPct', this.value)"
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-semibold text-slate-500 block mb-0.5">% Cuối kỳ</label>
+                            <input type="number" min="1" max="99" value="${item.ckPct}" id="t4bf-ckpct-${item.id}"
+                                oninput="updateFinalTargetSubjectField(${item.id}, 'ckPct', this.value)"
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function findGradeCombinations(targetSubjects, currentCredits, currentWeighted4, targetGpa, customAllowedGradesPerSubject = null) {
             const m = targetSubjects.length;
             const totalTargetCredits = targetSubjects.reduce((acc, s) => acc + s.credits, 0);
             const grandTotalCredits = currentCredits + totalTargetCredits;
 
-            // Threshold considering 2-decimal rounding (e.g., 3.595 rounds to 3.60)
             const rawTargetGpa = Math.max(0, targetGpa - 0.005 + 1e-9);
             const requiredTotalWeighted4 = rawTargetGpa * grandTotalCredits;
             const neededWeighted4 = Math.max(0, requiredTotalWeighted4 - currentWeighted4);
-            const maxPossibleWeighted4 = totalTargetCredits * 4.0;
 
-            if (neededWeighted4 > maxPossibleWeighted4 + 1e-9) {
-                const maxGpa = roundTo2Decimals((currentWeighted4 + maxPossibleWeighted4) / grandTotalCredits);
-                return { feasible: false, maxGpa, neededWeighted4, totalTargetCredits };
-            }
-
-            if (neededWeighted4 <= 0) {
-                return { feasible: true, alreadyAchieved: true, neededWeighted4: 0, totalTargetCredits };
-            }
-
-            // Passing letter grades ordered from lowest (D = 1.0) to highest (A+ = 4.0)
-            const candidateGrades = [
+            const defaultCandidateGrades = [
                 { letter: 'D',  gpa4: 1.0 },
                 { letter: 'D+', gpa4: 1.5 },
                 { letter: 'C',  gpa4: 2.0 },
@@ -1494,16 +1553,37 @@
                 { letter: 'A+', gpa4: 4.0 }
             ];
 
-            // If m <= 5, perform exact DFS search for Pareto-minimal combinations (dominance pruning)
-            if (m <= 5) {
+            const allowedPerSub = customAllowedGradesPerSubject || targetSubjects.map(() => defaultCandidateGrades);
+
+            let maxPossibleWeighted4 = 0;
+            for (let i = 0; i < m; i++) {
+                const subOpts = allowedPerSub[i];
+                const maxSubGpa4 = subOpts.length > 0 ? subOpts[subOpts.length - 1].gpa4 : 0;
+                maxPossibleWeighted4 += targetSubjects[i].credits * maxSubGpa4;
+            }
+
+            if (neededWeighted4 > maxPossibleWeighted4 + 1e-9) {
+                const maxGpa = roundTo2Decimals((currentWeighted4 + maxPossibleWeighted4) / grandTotalCredits);
+                return { feasible: false, maxGpa, neededWeighted4, totalTargetCredits };
+            }
+
+            if (neededWeighted4 <= 0) {
+                return { feasible: true, alreadyAchieved: true, neededWeighted4: 0, totalTargetCredits };
+            }
+
+            if (m <= 6) {
                 const validCombos = [];
                 const currentCombo = new Array(m);
 
+                const suffixMax = new Array(m + 1).fill(0);
+                for (let k = m - 1; k >= 0; k--) {
+                    const subOpts = allowedPerSub[k];
+                    const maxSubGpa4 = subOpts.length > 0 ? subOpts[subOpts.length - 1].gpa4 : 0;
+                    suffixMax[k] = suffixMax[k + 1] + targetSubjects[k].credits * maxSubGpa4;
+                }
+
                 function dfs(idx, accWeighted) {
-                    // Remaining max possible
-                    let remMax = 0;
-                    for (let k = idx; k < m; k++) remMax += targetSubjects[k].credits * 4.0;
-                    if (accWeighted + remMax < neededWeighted4 - 1e-9) return;
+                    if (accWeighted + suffixMax[idx] < neededWeighted4 - 1e-9) return;
 
                     if (idx === m) {
                         if (accWeighted >= neededWeighted4 - 1e-9) {
@@ -1518,16 +1598,16 @@
                     }
 
                     const subCredits = targetSubjects[idx].credits;
-                    for (let g = 0; g < candidateGrades.length; g++) {
-                        currentCombo[idx] = candidateGrades[g];
-                        dfs(idx + 1, accWeighted + subCredits * candidateGrades[g].gpa4);
+                    const subOpts = allowedPerSub[idx];
+                    for (let g = 0; g < subOpts.length; g++) {
+                        currentCombo[idx] = subOpts[g];
+                        dfs(idx + 1, accWeighted + subCredits * subOpts[g].gpa4);
                     }
                 }
 
                 dfs(0, 0);
 
-                // Filter to Pareto-optimal (minimal) combinations:
-                // Combo A is minimal if there is NO other valid Combo B where B[i].gpa4 <= A[i].gpa4 for all i and strictly < for at least one i
+                // Pareto-minimal filtering: keep only combinations where no grade can be lowered while still passing target
                 const minimalCombos = validCombos.filter((comboA, idxA) => {
                     return !validCombos.some((comboB, idxB) => {
                         if (idxA === idxB) return false;
@@ -1546,22 +1626,20 @@
                     });
                 });
 
-                // Sort by lowest excess weighted points first, then balanced variance
                 minimalCombos.sort((a, b) => a.weighted - b.weighted);
 
                 return {
                     feasible: true,
                     alreadyAchieved: false,
                     exact: true,
-                    combos: minimalCombos.slice(0, 8), // Top 8 best combinations
+                    combos: minimalCombos.slice(0, 12),
                     totalFound: minimalCombos.length,
                     neededWeighted4,
                     totalTargetCredits
                 };
             } else {
-                // For m > 5, compute uniform minimum grade + greedy upgrade suggestion
                 const avgRequiredGpa4 = neededWeighted4 / totalTargetCredits;
-                const minUniformGrade = candidateGrades.find(g => g.gpa4 >= avgRequiredGpa4 - 1e-9) || candidateGrades[candidateGrades.length - 1];
+                const minUniformGrade = defaultCandidateGrades.find(g => g.gpa4 >= avgRequiredGpa4 - 1e-9) || defaultCandidateGrades[defaultCandidateGrades.length - 1];
                 return {
                     feasible: true,
                     alreadyAchieved: false,
@@ -1582,8 +1660,8 @@
             document.getElementById('t4-current-credits').textContent = statsA.totalGpaCredits;
 
             const outEl = document.getElementById('t4-result-container');
+            if (!outEl) return;
 
-            // MODE 1: LETTER GRADES FOR M SUBJECTS
             if (tab4Mode === 'letter') {
                 if (state.t4b.length === 0) {
                     outEl.innerHTML = `
@@ -1621,7 +1699,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-emerald-400 text-base">Đã vượt ngưỡng mục tiêu GPA ${targetGpa.toFixed(2)}!</h4>
-                                <p class="text-xs text-slate-300 mt-1">Điểm tích lũy hiện tại của bạn đã đủ cao để giữ vững mục tiêu ngay cả ở mức điểm thấp nhất.</p>
+                                <p class="text-xs text-slate-300 mt-1">Điểm tích lũy hiện tại của bạn đã đủ cao để giữ vững mục tiêu ngay cả ở mức điểm qua môn thấp nhất.</p>
                             </div>
                         </div>
                     `;
@@ -1666,7 +1744,7 @@
                                 Tìm thấy ${analysis.totalFound} tổ hợp tối ưu
                             </span>
                         </div>
-                        <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                        <div class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
                             ${combosHtml}
                         </div>
                     `;
@@ -1681,112 +1759,186 @@
                         </div>
                     `;
                 }
-            } 
-            // MODE 2: SINGLE SUBJECT FINAL EXAM SCORE
-            else {
-                const subName = document.getElementById('t4b-single-name').value || 'Môn mục tiêu';
-                const subCredits = parseInt(document.getElementById('t4b-single-credit').value) || 3;
-                const gkVal = document.getElementById('t4b-single-gk').value;
-                const gkPct = parseFloat(document.getElementById('t4b-single-gk-pct').value) || 0;
-                const ckPct = parseFloat(document.getElementById('t4b-single-ck-pct').value) || 0;
+            } else {
+                // MODE 2: MULTI-SUBJECT FINAL EXAM SCORE COMBINATIONS
+                if (state.t4bFinal.length === 0) {
+                    outEl.innerHTML = `
+                        <div class="text-center py-4">
+                            <p class="text-sm text-slate-300">Vui lòng thêm ít nhất <strong>1 môn học</strong> ở Phần B để tính tổ hợp điểm thi cuối kỳ cần đạt.</p>
+                        </div>
+                    `;
+                    return;
+                }
 
-                const grandTotalCredits = statsA.totalGpaCredits + subCredits;
-                const rawTargetGpa = Math.max(0, targetGpa - 0.005 + 1e-9);
-                const neededWeighted4 = Math.max(0, rawTargetGpa * grandTotalCredits - statsA.totalWeighted4);
-                const neededGpa4ForSub = neededWeighted4 / subCredits;
+                const missingGk = state.t4bFinal.filter(s => s.gk === '');
+                if (missingGk.length > 0) {
+                    outEl.innerHTML = `
+                        <div class="flex items-center gap-3 text-amber-300 py-2">
+                            <i class="fa-solid fa-pen-clip text-lg"></i>
+                            <p class="text-xs sm:text-sm">Vui lòng nhập đầy đủ <strong>Điểm Giữa kỳ</strong> cho tất cả ${state.t4bFinal.length} môn ở trên để hệ thống tính toán tổ hợp điểm thi cuối kỳ.</p>
+                        </div>
+                    `;
+                    return;
+                }
 
-                if (neededGpa4ForSub > 4.0 + 1e-9) {
-                    const maxGpa = roundTo2Decimals((statsA.totalWeighted4 + subCredits * 4.0) / grandTotalCredits);
+                const allGradesAsc = [
+                    { letter: 'F',  gpa4: 0.0 },
+                    { letter: 'D',  gpa4: 1.0 },
+                    { letter: 'D+', gpa4: 1.5 },
+                    { letter: 'C',  gpa4: 2.0 },
+                    { letter: 'C+', gpa4: 2.5 },
+                    { letter: 'B',  gpa4: 3.0 },
+                    { letter: 'B+', gpa4: 3.5 },
+                    { letter: 'A',  gpa4: 3.8 },
+                    { letter: 'A+', gpa4: 4.0 }
+                ];
+
+                const allowedPerSub = state.t4bFinal.map(sub => {
+                    const gk = Math.min(10, Math.max(0, parseFloat(sub.gk)));
+                    const opts = [];
+                    allGradesAsc.forEach(g => {
+                        if (g.letter === 'F') {
+                            opts.push({ ...g, neededCk: 0 });
+                        } else {
+                            const res = calcRequiredFinalScore(gk, sub.gkPct, sub.ckPct, g.letter);
+                            if (res.neededCk <= 10.0 + 1e-9) {
+                                opts.push({
+                                    ...g,
+                                    neededCk: Math.max(0, res.neededCk)
+                                });
+                            }
+                        }
+                    });
+                    let minGuaranteedIdx = 0;
+                    for (let i = 0; i < opts.length; i++) {
+                        if (opts[i].neededCk <= 0) minGuaranteedIdx = i;
+                    }
+                    return opts.slice(minGuaranteedIdx);
+                });
+
+                const analysis = findGradeCombinations(
+                    state.t4bFinal,
+                    statsA.totalGpaCredits,
+                    statsA.totalWeighted4,
+                    targetGpa,
+                    allowedPerSub
+                );
+
+                if (!analysis.feasible) {
+                    const maxDetails = state.t4bFinal.map((sub, i) => {
+                        const bestOpt = allowedPerSub[i][allowedPerSub[i].length - 1];
+                        return `${sub.name}: tối đa ${bestOpt.letter}`;
+                    }).join(' • ');
+
                     outEl.innerHTML = `
                         <div class="flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
                                 <i class="fa-solid fa-triangle-exclamation text-lg"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-rose-400 text-base">Không thể đạt GPA ${targetGpa.toFixed(2)} chỉ với 1 môn này</h4>
-                                <p class="text-xs text-slate-300 mt-1">Ngay cả khi đạt <strong>A+ (4.0)</strong> ở môn ${subName}, GPA tối đa chỉ đạt <strong class="text-amber-400">${maxGpa.toFixed(2)}</strong>.</p>
+                                <h4 class="font-bold text-rose-400 text-base">Không thể đạt được GPA ${targetGpa.toFixed(2)} với điểm giữa kỳ hiện tại</h4>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                    Ngay cả khi đạt <strong>10.0 điểm cuối kỳ</strong> ở tất cả các môn (${maxDetails}), GPA tối đa bạn có thể đạt chỉ là <strong class="text-amber-400">${analysis.maxGpa.toFixed(2)}</strong> (${getAcademicRank(analysis.maxGpa).label}).
+                                </p>
                             </div>
                         </div>
                     `;
                     return;
                 }
 
-                // Find lowest letter grade whose gpa4 >= neededGpa4ForSub
-                const ascGrades = [...GRADE_SCALE].reverse(); // F, D, D+, C, C+, B, B+, A, A+
-                const reqGrade = ascGrades.find(g => g.gpa4 >= neededGpa4ForSub - 1e-9);
-                const resultingGpa = roundTo2Decimals((statsA.totalWeighted4 + subCredits * reqGrade.gpa4) / grandTotalCredits);
-
-                if (gkVal === '') {
+                if (analysis.alreadyAchieved) {
                     outEl.innerHTML = `
-                        <div class="space-y-2">
-                            <p class="text-xs text-indigo-300">Bước 1: Điểm chữ tối thiểu cần đạt ở môn <strong>${subName}</strong>:</p>
-                            <div class="flex items-center gap-3">
-                                <span class="px-3 py-1 rounded-lg text-lg font-extrabold bg-amber-400 text-slate-900">${reqGrade.letter} (${reqGrade.gpa4.toFixed(1)})</span>
-                                <span class="text-xs text-slate-300">→ GPA tổng đạt <strong>${resultingGpa.toFixed(2)}</strong></span>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-circle-check text-lg"></i>
                             </div>
-                            <p class="text-xs text-amber-300 pt-2 border-t border-white/10">
-                                <i class="fa-solid fa-arrow-up mr-1"></i> Nhập <strong>Điểm Giữa kỳ</strong> ở trên để tính điểm thi Cuối kỳ tối thiểu!
-                            </p>
+                            <div>
+                                <h4 class="font-bold text-emerald-400 text-base">Đã chắc chắn đạt mục tiêu GPA ${targetGpa.toFixed(2)}!</h4>
+                                <p class="text-xs text-slate-300 mt-1">Điểm tích lũy và điểm giữa kỳ hiện tại đã đủ để giữ vững mục tiêu mà không cần áp lực điểm thi cuối kỳ cao.</p>
+                            </div>
                         </div>
                     `;
                     return;
                 }
 
-                const gk = Math.min(10, Math.max(0, parseFloat(gkVal)));
-                if (reqGrade.letter === 'F') {
+                if (analysis.exact) {
+                    const combosHtml = analysis.combos.map((combo, cIdx) => {
+                        const rowsHtml = combo.grades.map((g, sIdx) => {
+                            const sub = state.t4bFinal[sIdx];
+                            const gStyle = GRADE_SCALE.find(x => x.letter === g.letter);
+                            const ckDisplay = g.neededCk <= 0
+                                ? `<span class="text-emerald-400 font-bold">Đã đạt (&gt;0)</span>`
+                                : `<span class="text-amber-400 font-extrabold text-sm">≥ ${g.neededCk.toFixed(2)} đ</span>`;
+
+                            return `
+                                <div class="flex items-center justify-between bg-white/10 rounded-lg px-3 py-2 text-xs gap-2">
+                                    <div class="min-w-0">
+                                        <p class="text-slate-100 font-semibold truncate" title="${sub.name}">${sub.name} <span class="text-slate-400 font-normal">(${sub.credits} TC • GK: ${sub.gk})</span></p>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span class="text-slate-300">CK:</span>
+                                        ${ckDisplay}
+                                        <span class="px-1.5 py-0.5 rounded font-extrabold border text-[11px] ${gStyle ? gStyle.color : ''}">${g.letter}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+
+                        return `
+                            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-amber-400">Phương án ${cIdx + 1}</span>
+                                    <span class="text-[11px] text-emerald-300 font-semibold">GPA đạt được: ${combo.resultingGpa.toFixed(2)}</span>
+                                </div>
+                                <div class="space-y-1.5">
+                                    ${rowsHtml}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
                     outEl.innerHTML = `
-                        <div class="text-emerald-300 text-sm font-semibold">
-                            Bạn đã đạt sẵn mục tiêu GPA ${targetGpa.toFixed(2)} từ các môn trước đó!
+                        <div class="mb-4 pb-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs text-indigo-300 block">Các tổ hợp điểm thi Cuối kỳ tối thiểu (${state.t4bFinal.length} môn):</span>
+                                <span class="text-sm font-bold text-white">Chọn 1 trong các phương án bên dưới để đạt GPA ≥ ${targetGpa.toFixed(2)}</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/30 text-indigo-200 text-xs font-semibold">
+                                ${analysis.totalFound} phương án tối ưu
+                            </span>
                         </div>
-                    `;
-                    return;
-                }
-
-                const ckCalc = calcRequiredFinalScore(gk, gkPct, ckPct, reqGrade.letter);
-                let ckStatusHtml = '';
-                if (ckCalc.neededCk > 10) {
-                    ckStatusHtml = `
-                        <div class="mt-3 p-3 rounded-xl bg-rose-500/20 border border-rose-400/30">
-                            <p class="text-sm font-bold text-rose-300">Cần ${ckCalc.neededCk.toFixed(2)} điểm cuối kỳ → Không khả thi (> 10 điểm)</p>
-                            <p class="text-xs text-rose-200 mt-0.5">Với điểm giữa kỳ ${gk}, bạn không thể đạt mức ${reqGrade.letter} ở môn này.</p>
-                        </div>
-                    `;
-                } else if (ckCalc.neededCk <= 0) {
-                    ckStatusHtml = `
-                        <div class="mt-3 p-3 rounded-xl bg-emerald-500/20 border border-emerald-400/30">
-                            <p class="text-sm font-bold text-emerald-300">Đã chắc chắn đạt điểm ${reqGrade.letter}!</p>
-                            <p class="text-xs text-emerald-200 mt-0.5">Bạn chỉ cần đạt > 0 điểm thi cuối kỳ là đủ điều kiện.</p>
+                        <div class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                            ${combosHtml}
                         </div>
                     `;
                 } else {
-                    ckStatusHtml = `
-                        <div class="mt-3 p-3.5 rounded-xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-indigo-200 block">Điểm thi Cuối kỳ tối thiểu cần đạt:</span>
-                                <span class="text-[11px] text-slate-300">Để tổng kết hệ 10 ≥ ${reqGrade.min10.toFixed(1)} (gốc ≥ ${ckCalc.requiredRawTotal.toFixed(2)})</span>
-                            </div>
-                            <span class="text-3xl font-extrabold text-amber-400">${ckCalc.neededCk.toFixed(2)}</span>
+                    outEl.innerHTML = `
+                        <div>
+                            <p class="text-xs text-indigo-300">GPA trung bình tối thiểu ở ${state.t4bFinal.length} môn (${analysis.totalTargetCredits} TC):</p>
+                            <p class="text-2xl font-extrabold text-amber-400 my-1">${analysis.avgRequiredGpa4.toFixed(2)} / 4.00</p>
+                            <p class="text-xs text-slate-300 mt-2">
+                                Gợi ý đồng đều: Mỗi môn cần đạt tối thiểu điểm chữ <strong class="text-white">${analysis.minUniformGrade.letter}</strong> (vui lòng giảm xuống ≤ 6 môn để xem chi tiết điểm cuối kỳ từng tổ hợp).
+                            </p>
                         </div>
                     `;
                 }
-
-                outEl.innerHTML = `
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
-                            <div>
-                                <span class="text-xs text-slate-400 block">Điểm chữ tối thiểu cần ở môn này:</span>
-                                <span class="text-base font-bold text-white">${reqGrade.letter} <span class="text-xs font-normal text-indigo-300">(Hệ 4: ${reqGrade.gpa4.toFixed(1)} • GPA tổng: ${resultingGpa.toFixed(2)})</span></span>
-                            </div>
-                        </div>
-                        ${ckStatusHtml}
-                    </div>
-                `;
             }
+        }
+
+        function importFromTab3ToTab4() {
+            state.t4a = state.t3.map(item => ({
+                ...item,
+                id: nextIdCounter++
+            }));
+            reindexDefaultNames('t4a');
+            renderSubjectList('t4a');
+            calcTab4();
         }
 
         function loadSampleTab4() {
             state.t4a = [];
             state.t4b = [];
+            state.t4bFinal = [];
             addSubjectRow('t4a', { credits: 3, mode: 'letter', letter: 'A' });
             addSubjectRow('t4a', { credits: 3, mode: 'letter', letter: 'B+' });
             addSubjectRow('t4a', { credits: 4, mode: 'letter', letter: 'B' });
@@ -1795,35 +1947,46 @@
             addTargetSubjectRow({ credits: 3 });
             addTargetSubjectRow({ credits: 3 });
 
-            selectTargetRank(3.60, 'Xuất sắc');
+            addFinalTargetSubjectRow({ credits: 3, gk: 8.0, gkPct: 40, ckPct: 60 });
+            addFinalTargetSubjectRow({ credits: 3, gk: 7.5, gkPct: 40, ckPct: 60 });
+
+            selectTargetRank(3.60);
         }
 
         function clearAllTab4() {
             state.t4a = [];
             state.t4b = [];
-            singleCustomName = false;
-            document.getElementById('t4b-single-credit').value = '3';
-            document.getElementById('t4b-single-name').value = 'Môn có 3 tín chỉ 1';
-            document.getElementById('t4b-single-gk').value = '';
+            state.t4bFinal = [];
             renderSubjectList('t4a');
             renderTargetSubjectList();
+            renderFinalTargetSubjectList();
             calcTab4();
         }
 
         // ==========================================
         // 8. INITIALIZATION ON LOAD
         // ==========================================
-        window.onload = function() {
+        function bootstrapApp() {
             initReferenceTable();
-            // Initialize Tab 3 & Tab 4 with clean starter rows
+
+            // Starter rows for Tab 3
             addSubjectRow('t3', { credits: 3, mode: 'letter', letter: 'A' });
             addSubjectRow('t3', { credits: 3, mode: 'letter', letter: 'B+' });
 
+            // Starter rows for Tab 4
             addSubjectRow('t4a', { credits: 3, mode: 'letter', letter: 'B+' });
             addSubjectRow('t4a', { credits: 3, mode: 'letter', letter: 'A' });
             addTargetSubjectRow({ credits: 3 });
             addTargetSubjectRow({ credits: 3 });
-        };
+            addFinalTargetSubjectRow({ credits: 3, gk: 8.0, gkPct: 40, ckPct: 60 });
+            addFinalTargetSubjectRow({ credits: 3, gk: 7.5, gkPct: 40, ckPct: 60 });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapApp);
+        } else {
+            bootstrapApp();
+        }
     </script>
 </body>
 </html>
