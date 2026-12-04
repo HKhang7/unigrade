@@ -225,25 +225,62 @@
                     <div class="space-y-4 mb-6">
                         <div>
                             <label class="text-sm font-semibold text-slate-700 block mb-1.5">Điểm Giữa kỳ hiện có (0 - 10)</label>
-                            <input type="number" id="t2-gk" step="0.1" min="0" max="10" placeholder="Ví dụ: 7.5" oninput="calcTab2()"
+                            <input type="number" id="t2-gk" step="0.1" min="0" max="10" value="7.5" placeholder="Ví dụ: 7.5" oninput="calcTab2()"
                                 class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-bold text-slate-900 text-lg">
                         </div>
 
                         <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Giữa kỳ (%)</label>
-                            <div class="relative">
-                                <input type="number" id="t2-gk-pct" min="0" max="99" value="40" oninput="syncPercent('t2', 'gk')" onblur="finalizePercent('t2', 'gk')"
-                                    class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
-                                <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Giữa kỳ (%)</label>
+                                <div class="relative">
+                                    <input type="number" id="t2-gk-pct" min="0" max="99" value="40" oninput="syncPercent('t2', 'gk')" onblur="finalizePercent('t2', 'gk')"
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
+                                    <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Cuối kỳ (%)</label>
+                                <div class="relative">
+                                    <input type="number" id="t2-ck-pct" min="1" max="100" value="60" oninput="syncPercent('t2', 'ck')" onblur="finalizePercent('t2', 'ck')"
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
+                                    <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
+                                </div>
                             </div>
                         </div>
+
+                        <!-- Quick weight presets for Tab 2 -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-medium text-slate-500">Tỷ trọng nhanh:</span>
+                            <button type="button" onclick="setPresetPercent('t2', 30, 70)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">30% / 70%</button>
+                            <button type="button" onclick="setPresetPercent('t2', 40, 60)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">40% / 60%</button>
+                            <button type="button" onclick="setPresetPercent('t2', 50, 50)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 font-medium transition">50% / 50%</button>
+                        </div>
+
+                        <!-- Target Letter Grade Selector -->
                         <div>
-                            <label class="text-xs font-semibold text-slate-600 block mb-1">Tỷ trọng Cuối kỳ (%)</label>
-                            <div class="relative">
-                                <input type="number" id="t2-ck-pct" min="1" max="100" value="60" oninput="syncPercent('t2', 'ck')" onblur="finalizePercent('t2', 'ck')"
-                                    class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-8">
-                                <span class="absolute right-3 top-2 text-slate-400 font-semibold">%</span>
+                            <label class="text-sm font-semibold text-slate-700 block mb-1.5">Điểm chữ mong muốn đạt được</label>
+                            <select id="t2-target" onchange="setTab2Target(this.value)"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 font-bold text-indigo-700 text-base mb-2.5">
+                                <option value="A+">A+ (Từ 9.5 đến 10.0 • Hệ 4: 4.0)</option>
+                                <option value="A" selected>A (Từ 8.5 đến 9.4 • Hệ 4: 3.8)</option>
+                                <option value="B+">B+ (Từ 8.0 đến 8.4 • Hệ 4: 3.5)</option>
+                                <option value="B">B (Từ 7.0 đến 7.9 • Hệ 4: 3.0)</option>
+                                <option value="C+">C+ (Từ 6.5 đến 6.9 • Hệ 4: 2.5)</option>
+                                <option value="C">C (Từ 5.5 đến 6.4 • Hệ 4: 2.0)</option>
+                                <option value="D+">D+ (Từ 5.0 đến 5.4 • Hệ 4: 1.5)</option>
+                                <option value="D">D (Từ 4.0 đến 4.9 • Hệ 4: 1.0)</option>
+                            </select>
+
+                            <!-- Quick Letter Grade Pills -->
+                            <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+                                <button type="button" onclick="setTab2Target('A+')" data-t2-pill="A+" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition">A+</button>
+                                <button type="button" onclick="setTab2Target('A')" data-t2-pill="A" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700 transition">A</button>
+                                <button type="button" onclick="setTab2Target('B+')" data-t2-pill="B+" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition">B+</button>
+                                <button type="button" onclick="setTab2Target('B')" data-t2-pill="B" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition">B</button>
+                                <button type="button" onclick="setTab2Target('C+')" data-t2-pill="C+" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition">C+</button>
+                                <button type="button" onclick="setTab2Target('C')" data-t2-pill="C" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition">C</button>
+                                <button type="button" onclick="setTab2Target('D+')" data-t2-pill="D+" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition">D+</button>
+                                <button type="button" onclick="setTab2Target('D')" data-t2-pill="D" class="t2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition">D</button>
                             </div>
                         </div>
                     </div>
@@ -825,6 +862,19 @@
             if (prefix === 't2') calcTab2();
         }
 
+        function setTab2Target(letter) {
+            const selectEl = document.getElementById('t2-target');
+            if (selectEl) selectEl.value = letter;
+            document.querySelectorAll('.t2-grade-pill').forEach(btn => {
+                if (btn.getAttribute('data-t2-pill') === letter) {
+                    btn.className = 't2-grade-pill py-1.5 rounded-lg text-xs font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700 transition';
+                } else {
+                    btn.className = 't2-grade-pill py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 transition';
+                }
+            });
+            calcTab2();
+        }
+
         function calcTab1() {
             const gkVal = document.getElementById('t1-gk').value;
             const ckVal = document.getElementById('t1-ck').value;
@@ -891,7 +941,8 @@
             const gkVal = document.getElementById('t2-gk').value;
             const gkPct = parseFloat(document.getElementById('t2-gk-pct').value) || 0;
             const ckPct = parseFloat(document.getElementById('t2-ck-pct').value) || 0;
-            const targetLetter = document.getElementById('t2-target').value;
+            const targetEl = document.getElementById('t2-target');
+            const targetLetter = targetEl ? targetEl.value : 'A';
 
             const scoreEl = document.getElementById('t2-res-score');
             const noteEl = document.getElementById('t2-res-note');
@@ -1278,12 +1329,6 @@
                                         <input type="number" min="0" max="100" value="${item.ckPct}" id="sub-ckpct-${listKey}-${item.id}"
                                             oninput="updateSubjectField('${listKey}', ${item.id}, 'ckPct', this.value)"
                                             onblur="finalizeSubjectPercent('${listKey}', ${item.id}, 'ckPct')"
-                                            class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">
-                                    </div>
-                                    <div>
-                                        <label class="text-[11px] text-slate-500 block">% CK</label>
-                                        <input type="number" min="0" max="100" value="${item.ckPct}" id="sub-ckpct-${listKey}-${item.id}"
-                                            oninput="updateSubjectField('${listKey}', ${item.id}, 'ckPct', this.value)"
                                             class="w-full px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">
                                     </div>
                                     <div id="sub-res-${listKey}-${item.id}" class="col-span-2 sm:col-span-1 text-right pt-2 sm:pt-3">
@@ -2140,6 +2185,7 @@
         // ==========================================
         function bootstrapApp() {
             initReferenceTable();
+            calcTab2();
 
             // Starter rows for Tab 3
             addSubjectRow('t3', { credits: 3, mode: 'letter', letter: 'A' });
